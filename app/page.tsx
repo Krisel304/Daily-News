@@ -21,6 +21,90 @@ type SavedStory = { storyId: string; folder: string; savedAt: string };
 
 const STORIES: Story[] = [
   {
+    id: "qwen-code-v0291-2026-11-30",
+    title: "Release v0.29.1",
+    source: "Qwen Code",
+    url: "https://github.com/QwenLM/qwen-code/releases/tag/v0.29.1",
+    date: "2026-11-30",
+    time: "12:23",
+    stars: 5,
+    topic: "开发者",
+    brief: "Qwen Code 把托管会话接管、共享工作区、自动修复审计与微虚拟机验证推进到可运营的编码智能体运行时。",
+    summary:
+      "Qwen Code v0.29.1 于 11 月 29 日发布：Hosted Harness 可通过工作轮询接管已释放会话；外部 Workspace 支持只读并发分发、重新连接与恢复；`/autofix-pr` 新增多轮审计和共享实时 watch 状态；`/verify-pr` 加入 microVM golden rootfs、离线 guest image，以及在有写权限 PR 推送时自动运行。发布说明也标注部分新调度能力默认关闭，需要显式启用。",
+    why: "编码智能体开始补齐长期运行所需的控制面：故障转移、工作区复用、隔离验证和持续审计。产品团队应把这些运行时能力与模型效果同等评估，并重点检查恢复后的幂等性与权限边界。",
+  },
+  {
+    id: "sber-gigachat-4-open-weights-2026-11-30",
+    title: "GigaChat 4",
+    source: "ai-sage / Sber",
+    url: "https://huggingface.co/ai-sage/GigaChat4-708B-A41B",
+    date: "2026-11-30",
+    time: "12:22",
+    stars: 5,
+    topic: "模型",
+    brief: "Sber 开放 GigaChat 4 旗舰权重：708B 总参数、每 token 激活 41B，并把百万上下文、工具调用与快慢双模式放进同一模型。",
+    summary:
+      "Sber 于 11 月 26 日发布 GigaChat 4，官方模型卡给出 708B 总参数、每 token 激活 41B、1,048,576 token 上下文，并在同一检查点内支持即时与推理模式、工具调用和结构化输出。FP8 指令模型及多种变体以 MIT 许可证开放；官方 SGLang 配方需要两台各 8 张 H100 80GB 的节点。模型卡列出的性能数字均来自发布方评测，尚缺独立复现。",
+    why: "它把超大 MoE、长上下文、智能体接口和宽松权重许可同时推向开源侧，但部署门槛仍很高。产品团队应分别评估任务质量、推理集群成本、许可证与供应链风险，不能把开放权重等同于低成本可用。",
+  },
+  {
+    id: "sber-gigaam-v4-multilingual-v2-2026-11-30",
+    title: "GigaAM-v4 и Multilingual-v2: потоковое распознавание речи и новые языки",
+    source: "GigaChat",
+    url: "https://giga.chat/blog/posts/giga-am-v4",
+    date: "2026-11-30",
+    time: "12:21",
+    stars: 4,
+    topic: "语音",
+    brief: "GigaAM-v4 与 Multilingual-v2 以 MIT 许可证开放，提供 160/320/640 毫秒流式识别，并把多语种覆盖扩至 21 种语言。",
+    summary:
+      "Sber 于 11 月 27 日发布 GigaAM-v4 与 GigaAM Multilingual-v2。前者基于 700 万小时无标注音频预训练并使用 5.8 万小时监督语音，后者使用 1,000 万小时无标注与 15.5 万小时监督音频；两者都提供全文和 160、320、640 毫秒流式模式，并用共享编码器的双头同时输出原始与格式化转录。多语种版覆盖 21 种语言。官方 WER 表来自发布方评测，尚未独立复现。",
+    why: "开放语音模型正在把实时转录、格式化输出与低资源语言放进一个可自部署组件。语音产品应在真实口音、噪声、长音频和目标硬件上验证延迟与错误率，而不是直接采用发布方跨模型汇总分。",
+  },
+  {
+    id: "tencent-hy3d-36-2026-11-30",
+    title: "腾讯混元3D 升级 3.6：面数 200 万、8K 贴图，新功能一文看懂（附限时 8 折）",
+    source: "腾讯云",
+    url: "https://developer.cloud.tencent.com/article/2795594",
+    date: "2026-11-30",
+    time: "12:20",
+    stars: 4,
+    topic: "多模态",
+    brief: "Hy3D 3.6 把图片转 3D 的上限提高到 200 万面与 8K 贴图，并支持水密网格、PBR 材质和可拆分的资产处理 API。",
+    summary:
+      "腾讯云于 11 月 27 日上线 Hy3D 3.6。相较 3.1，目标面数上限从 150 万提高到 200 万，纹理从最高 4K 提升到 8K，并可输出水密网格与包含金属度、粗糙度、法线等贴图的 PBR 材质。几何生成、智能拓扑、组件拆分、纹理、UV、绑骨与格式转换既可组合也可独立调用；主模型经 TokenHub 按次计费，官方给出的区间约为每次 3–9 元。",
+    why: "3D 生成的竞争正从好看的预览转向可编辑、可打印、可进入游戏与电商管线的生产资产。产品团队应把拓扑质量、材质可控性、失败计费和后续人工修整时间纳入单位资产成本。",
+  },
+  {
+    id: "tencent-dfly2-open-source-2026-11-30",
+    title: "DFly2: Turbocharging Long-Context Speculative Decoding by Sharing the Target's Sparsity",
+    source: "Tencent AngelSpec",
+    url: "https://github.com/Tencent/AngelSpec",
+    date: "2026-11-30",
+    time: "12:19",
+    stars: 4,
+    topic: "基础设施",
+    brief: "腾讯完整开源 DFly2 权重、训练代码与报告，让草稿模型复用目标模型的稀疏 KV 缓存和位置选择，降低长上下文解码成本。",
+    summary:
+      "腾讯混元 AI Infra 团队于 11 月 26 日在 AngelSpec 中完整开放 DFly2。它让每个草稿层直接读取目标稀疏模型已有的 KV cache 和 indexer 选出的固定位置，因此无需自己的缓存或额外打分过程；首批权重覆盖 Hy4 flash、DeepSeek-V4.1-Flash 与 GLM-5.3-Flash。论文报告，在两组 64K 任务、匹配单用户解码速度时，DeepSeek-V4.1-Flash 的高并发吞吐相对基线提高 62% 与 81%；结果仍需第三方复现。",
+    why: "当上下文进入数十万 token，推理成本会直接限制智能体的并发与毛利。把稀疏注意力的选择复用给投机解码，是模型架构与服务运行时协同优化的范例，也提醒团队必须用目标负载评估吞吐而非只看单请求速度。",
+  },
+  {
+    id: "foxbrain-v21-sovereign-ai-2026-11-30",
+    title: "Hon Hai Research Institute’s FoxBrain Ranks Second Globally in Taiwan Sovereign AI Benchmark Taiwanese Language and Local Knowledge Evaluation Highlights In-house R&D Capabilities; 31-billion-parameter Model Supports Deployment on a Single AI Server",
+    source: "Hon Hai Research Institute",
+    url: "https://hhri.foxconn.com/en/news/679",
+    date: "2026-11-30",
+    time: "12:18",
+    stars: 3,
+    topic: "企业",
+    brief: "鸿海公布 31B FoxBrain v2.1，重点面向繁体中文、本地知识与企业自有环境，并称可在满足条件的单台 AI 服务器部署。",
+    summary:
+      "鸿海研究院于 11 月 27 日公布 FoxBrain v2.1。模型规模为 31B，研究院称可在符合硬件和推理配置的单台 AI 服务器上部署；在台湾数位发展部 AIEC 的题组中，学测国文、社会与台湾价值观准确率分别为 96.20%、91.40% 与 98.00%。官方同时明确，这些结果只代表指定题组和测试条件，不能外推到全部语言、推理或产业任务；公告未给出权重、API 或具体硬件配置。",
+    why: "主权模型的卖点正在从规模转向本地语言、数据位置和企业内网部署。采购方应把本地基准当作起点，并继续验证真实文档、工具调用、吞吐、硬件成本和可获得性。",
+  },
+  {
     id: "anthropic-messages-api-rust-2026-11-26",
     title: "Migrating our Messages API to Rust",
     source: "Anthropic",
@@ -771,7 +855,7 @@ const STORY_DATES = Array.from(new Set(STORIES.map((story) => story.date)))
   .sort((a, b) => b.localeCompare(a))
   .slice(0, 7);
 const CURRENT_DATE = STORY_DATES[0];
-const CURATED_AT = "09:42";
+const CURATED_AT = "12:23";
 
 function dateParts(date: string) {
   const value = new Date(`${date}T00:00:00+08:00`);
@@ -971,7 +1055,7 @@ export default function Home() {
                 </p>
                 {activeDate === CURRENT_DATE && (
                   <p className="editor-note">
-                    严格核验过去 24 小时，收录 6 条来自发布团队、官方技术博客或原始研究报告的更新；所有性能数字均按发布方报告表述，并标注单一环境、有限样本或尚未独立复现等局限。未使用社交平台传闻或无法追溯的二手消息补数。
+                    过去 24 小时仅有 1 条达到门槛的独立一手更新，本期透明扩展为周末 96 小时回看，补入 5 条此前未归档的官方发布、模型仓库或原始研究更新；所有性能数字均按发布方报告表述，并标注测试范围或尚未独立复现等局限。未使用社交平台传闻或无法追溯的二手消息补数。
                   </p>
                 )}
               </div>
