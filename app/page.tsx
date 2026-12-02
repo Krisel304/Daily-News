@@ -21,6 +21,90 @@ type SavedStory = { storyId: string; folder: string; savedAt: string };
 
 const STORIES: Story[] = [
   {
+    id: "amazon-ergo-10-open-weights-2026-12-02",
+    title: "Amazon Ergo-1.0",
+    source: "Amazon Bedrock",
+    url: "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html",
+    date: "2026-12-02",
+    time: "14:20",
+    stars: 5,
+    topic: "模型",
+    brief: "Amazon 发布面向编码和长周期专业任务的 1.1T MoE 开放权重模型 Ergo-1.0，并在 Bedrock 以每百万输入/输出 token 1/3 美元提供。",
+    summary:
+      "Amazon Ergo-1.0 于 12 月 1 日上线：总参数 1.1T、每 token 激活 55B，支持 100 万 token 上下文与最多 128K 输出，权重可下载并自托管。AWS 称其在 Bedrock 标准层可超过 400 输出 token/s，定价为每百万输入/输出 token 1/3 美元；可通过 Responses、Chat Completions、Converse 和 InvokeModel 接口调用。模型性能与速度来自发布方评测，仍需在真实代码库、长任务和目标硬件上独立验证。",
+    why: "开放权重模型首次把超大 MoE、百万上下文、编码智能体兼容性和激进 API 定价打包到同一产品。AI 团队应把任务完成率、上下文增长后的吞吐、跨区域数据路径和自托管总成本一起评估，而不是只比较 token 单价。",
+  },
+  {
+    id: "aws-context-ga-2026-12-02",
+    title: "AWS Context is now generally available",
+    source: "AWS",
+    url: "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-context-is-now-generally-available/",
+    date: "2026-12-02",
+    time: "14:19",
+    stars: 5,
+    topic: "产品",
+    brief: "AWS Context 正式可用，用权限感知的上下文图统一企业术语、指标、规则与数据来源，并通过 MCP 提供给不同智能体。",
+    summary:
+      "AWS 于 12 月 1 日宣布 AWS Context GA。服务连接 S3、Redshift、Aurora、RDS、DynamoDB、SharePoint、Google Drive、Confluence、Salesforce 等数据源，构建描述业务术语、计算口径和规则的上下文图；Claude Code、Kiro、Strands 与 AgentCore 等智能体可通过 MCP 搜索、检索和查询。它保留用户原有数据权限，并为回答展示来源；本次 GA 覆盖弗吉尼亚北部、俄勒冈和爱尔兰三个区域，ontology、从智能体反馈学习及部分数据连接仍处于预览。",
+    why: "企业智能体的瓶颈正在从“能否检索文档”转向“能否理解同一指标在不同系统里的定义并留下可审计证据”。产品团队应重点验证权限继承、口径冲突、更新延迟、来源追踪和供应商锁定。",
+  },
+  {
+    id: "openai-aws-reinvent-cyber-2026-12-02",
+    title: "OpenAI and AWS expand partnership at re:Invent",
+    source: "OpenAI",
+    url: "https://openai.com/index/openai-aws-reinvent-2026/",
+    date: "2026-12-02",
+    time: "14:18",
+    stars: 5,
+    topic: "安全",
+    brief: "OpenAI 与 AWS 扩大合作，把 GPT-6 Cyber 通过 Daybreak Red 带到 Bedrock，并计划让 AWS Continuum 的漏洞证据与 Codex 修复验证衔接。",
+    summary:
+      "OpenAI 于 12 月 1 日宣布，符合条件的 AWS 客户可通过 Daybreak Red 使用 GPT-6 Cyber，并通过 Daybreak Blue 使用 GPT-6 Sol 与 Luna；GPT-6.2 Cyber 将随后进入 Bedrock。双方还将把 AWS Continuum 对可利用漏洞的环境证据带入 Daybreak/Codex，用于补丁生成与验证，并共同提供驻场工程支持。OpenAI 承诺向关键服务行业的合格客户提供总额最高 2,500 万美元的 AWS credits，每家最高 5 万美元；具体效果仍取决于客户环境与人工合并决策。",
+    why: "这不是又一次模型上云，而是把漏洞优先级、补丁生成、测试证据和人工审批连成企业安全闭环。安全产品人应关注模型留存策略、攻击性能力准入、误修复责任边界，以及证据能否真正缩短平均修复时间。",
+  },
+  {
+    id: "google-cellgemma-2026-12-02",
+    title: "CellGemma: Predicting cell responses to help accelerate cancer research",
+    source: "Google DeepMind",
+    url: "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/",
+    date: "2026-12-02",
+    time: "14:17",
+    stars: 4,
+    topic: "研究",
+    brief: "Google DeepMind 开放 CellGemma，以单工作站可运行的小型模型预测细胞对药物、细胞因子、CRISPR 与真实治疗的反应。",
+    summary:
+      "Google DeepMind 于 12 月 1 日发布 CellGemma。模型基于 Gemma 4 E4B 架构，在超过 5.64 亿个细胞状态上训练，给近 2 万个人类基因分配专用 token，并结合药物分子结构与蛋白网络信息预测治疗特异性的基因变化。Google 称，学术合作方已在实验室验证模型提出的候选药物可使此前耐受的肿瘤细胞对人类 CAR T 免疫治疗更敏感；这是发布方与合作方报告的早期结果，不能外推为临床疗效。",
+    why: "它展示了领域基础模型从通用文本预测走向可实验验证的决策支持，同时把本地运行与隐私纳入产品设计。生命科学团队仍需用盲法实验、数据谱系、适用域检测和临床前验证约束模型建议。",
+  },
+  {
+    id: "google-antigravity-literature-workflows-2026-12-02",
+    title: "Accurate scientific data curation and citation verification with Google Antigravity",
+    source: "Google DeepMind",
+    url: "https://deepmind.google/blog/scientific-data-curation-citation-verification-with-google-antigravity/",
+    date: "2026-12-02",
+    time: "14:16",
+    stars: 4,
+    topic: "产品",
+    brief: "Google Antigravity 新增 Dataset Curator 与 Citation Checker，把跨论文结构化抽取、来源定位和引文支持检查做成可审阅的科研智能体流程。",
+    summary:
+      "Google DeepMind 于 12 月 1 日在 Antigravity 的 Scientific Literature 插件中推出两项定制：Dataset Curator 从 PDF、图表和补充材料抽取结构化数据，并把单元格链接回原文坐标；Citation Checker 先核验参考文献是否存在，再判断正文主张是否被原论文支持。官方在 12 个专家整理基准、1,036 篇论文上报告 Gemini 4 Carbon 平均 F1 为 0.65、成本约每篇 1.05 美元；引文核验数字同样来自发布方评测，工具仍要求研究者复核含糊结论。",
+    why: "科研 Copilot 的产品壁垒正在从“总结得像不像”转向可验证的数据血缘、批量处理和人机复核界面。团队应分别衡量召回率、无声漏项、付费全文覆盖、单位论文成本和证据定位准确度。",
+  },
+  {
+    id: "nvidia-cerebras-agentic-inference-2026-12-02",
+    title: "Cerebras and NVIDIA Collaborate to Accelerate Agentic Inference",
+    source: "NVIDIA Newsroom",
+    url: "https://nvidianews.nvidia.com/news/cerebras-and-nvidia-collaborate-to-accelerate-agentic-inference",
+    date: "2026-12-02",
+    time: "14:15",
+    stars: 4,
+    topic: "基础设施",
+    brief: "NVIDIA 与 Cerebras 用 GB300 处理 prompt、CS-3 生成 token，并由 Dynamo 调度 KV 传输，推进异构解耦推理落地。",
+    summary:
+      "NVIDIA 与 Cerebras 于 12 月 1 日宣布多年合作：首个参考设计把 NVIDIA GB300 NVL72 用于 prompt processing，把 Cerebras CS-3 用于 token generation，由开源 NVIDIA Dynamo 负责缓存感知路由、分层和请求调度，KVPortal 通过 RoCE 在两类系统间传输 KV cache。双方称初始方案预计年内在 Cerebras Cloud 提供，客户数据中心部署也已开始；2027 年路线图涉及 Vera Rubin 与后续 CS 系统，但公告未给出可复核的延迟、吞吐或能效数据。",
+    why: "推理基础设施开始按 prefill 与 decode 的计算特征拆分硬件，而不是让单一 GPU 集群包办全部阶段。产品团队应使用自己的上下文长度、并发与输出分布验证端到端延迟、KV 传输开销、故障域和每任务成本。",
+  },
+  {
     id: "qwen-code-v0291-2026-11-30",
     title: "Release v0.29.1",
     source: "Qwen Code",
@@ -855,7 +939,7 @@ const STORY_DATES = Array.from(new Set(STORIES.map((story) => story.date)))
   .sort((a, b) => b.localeCompare(a))
   .slice(0, 7);
 const CURRENT_DATE = STORY_DATES[0];
-const CURATED_AT = "12:23";
+const CURATED_AT = "14:20";
 
 function dateParts(date: string) {
   const value = new Date(`${date}T00:00:00+08:00`);
@@ -1055,7 +1139,7 @@ export default function Home() {
                 </p>
                 {activeDate === CURRENT_DATE && (
                   <p className="editor-note">
-                    过去 24 小时仅有 1 条达到门槛的独立一手更新，本期透明扩展为周末 96 小时回看，补入 5 条此前未归档的官方发布、模型仓库或原始研究更新；所有性能数字均按发布方报告表述，并标注测试范围或尚未独立复现等局限。未使用社交平台传闻或无法追溯的二手消息补数。
+                    截至 14:20 的过去 24 小时核验后，收录 6 条来自官方产品文档、公司新闻室与研究博客的独立更新；同场发布按事件去重，发布方性能数字均注明测试边界或尚待独立复现，预览与路线图不作已上线处理。未使用社交平台传闻或无法追溯的二手消息补数。
                   </p>
                 )}
               </div>
