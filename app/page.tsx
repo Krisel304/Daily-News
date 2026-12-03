@@ -21,6 +21,90 @@ type SavedStory = { storyId: string; folder: string; savedAt: string };
 
 const STORIES: Story[] = [
   {
+    id: "openai-dots-plus-global-2026-12-03",
+    title: "Bringing dots to more people in ChatGPT",
+    source: "OpenAI",
+    url: "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/",
+    date: "2026-12-03",
+    time: "09:05",
+    stars: 5,
+    topic: "产品",
+    brief: "OpenAI 把可持续工作、主动跟进并使用云端电脑的 Dots 扩展到全球 ChatGPT Plus，并扩大至欧洲多地区与更多商业计划。",
+    summary:
+      "OpenAI 于 12 月 2 日宣布，Dots 现面向全球 Plus、Pro、Business Standard 与 Business Premium 提供，并在 Enterprise 默认开启；Plus 仍为逐步推送。Dots 可跨 ChatGPT、Slack、短信等渠道处理长期任务，新增 Activity 视图、云端电脑过程查看，以及经用户批准调用 1Password、ChatGPT Password Manager 和 Wallet 登录或结账。美国 Plus/Pro 用户可使用 Wallet；邮件与会议能力仍属未来路线图，不能视为已上线。",
+    why: "常驻智能体正从高价专业功能进入大众订阅层，产品竞争转向权限记忆、跨渠道连续性和可观察的后台执行。团队应把授权范围、敏感操作确认、任务取消、跨应用数据边界和实际使用限额当作核心体验，而不只评估单次回答质量。",
+  },
+  {
+    id: "aws-ai-factories-claude-openai-on-prem-2026-12-03",
+    title: "AWS AI Factories now bring Anthropic and OpenAI models to customers’ own data centers",
+    source: "AWS",
+    url: "https://aws.amazon.com/about-aws/whats-new/2026/12/ai-factories-frontiermodels-on-premises/",
+    date: "2026-12-03",
+    time: "09:04",
+    stars: 5,
+    topic: "基础设施",
+    brief: "AWS AI Factories 让 Claude 与 OpenAI 模型经 Bedrock API 在客户自有数据中心运行，瞄准主权、监管与高敏感数据场景。",
+    summary:
+      "AWS 于 12 月 2 日宣布，AI Factories 可在客户自有数据中心提供 Anthropic Claude 与 OpenAI 模型推理。该托管方案组合 Trainium 或 NVIDIA GPU、高性能网络、计算、存储和 AWS 服务，应用继续使用 Amazon Bedrock API；AWS 称 Nitro System 对两类加速器实施零运维人员访问限制，模型提供方与 AWS 运维人员都不能访问敏感客户数据。模型可用性因地区而异，公告未披露具体型号、容量、价格或交付周期。",
+    why: "这把前沿闭源模型、云式托管体验和本地数据边界首次更紧密地组合起来，可能改写强监管行业的部署选项。采购团队仍需核验密钥控制、遥测与更新路径、地域型号差异、灾备和总拥有成本，不能把“在本地运行”等同于完整的数据主权。",
+  },
+  {
+    id: "ai2-molmoweb-2-open-agents-2026-12-03",
+    title: "Introducing MolmoWeb 2: Advancing open visual web agents with reinforcement learning",
+    source: "Allen Institute for AI",
+    url: "https://allenai.org/blog/molmoweb2",
+    date: "2026-12-03",
+    time: "09:03",
+    stars: 5,
+    topic: "开源",
+    brief: "Ai2 开放 MolmoWeb 2 的 4B、9B、27B 权重、数据与训练代码，给视觉网页智能体提供可复现的 SFT、异步 RL 和安全训练配方。",
+    summary:
+      "Ai2 于 12 月 2 日发布 MolmoWeb 2：三种规模模型直接依据网页截图操作浏览器，并开放权重、约 3.4 万条浏览轨迹、数据生成管线、训练代码和评测工具。团队报告 27B 模型经实时网页异步 RL 后，Online-Mind2Web 成功率从 64.8% 升至 75.3%，Odysseys 完整完成率从 37.8% 升至 46.0%；加入 4,000 条拒绝样本后，WebTailBench-Refusals 拒绝率从 61.9% 升至 95.5%。以上均为发布方评测，实时网站与模型裁判会带来复现波动。",
+    why: "开放的不只是权重，而是网页智能体从数据、监督微调、强化学习到安全评测的完整生产配方。产品团队可据此做垂直网站适配，但必须在沙箱中验证登录、支付、界面漂移、误拒绝与多步错误累积。",
+  },
+  {
+    id: "mistral-content-authenticity-detection-2026-12-03",
+    title: "Content authenticity and detection tools for generative AI transparency",
+    source: "Mistral",
+    url: "https://mistral.ai/news/content-authenticity/",
+    date: "2026-12-03",
+    time: "09:02",
+    stars: 4,
+    topic: "安全",
+    brief: "Mistral 上线生成内容水印、C2PA 签名元数据、检测 API 与公开验证页，并在 Vibe 默认开启输出标记。",
+    summary:
+      "Mistral 于 12 月 2 日推出生成内容标记与检测：不可见水印直接嵌入输出，支持的文件同时写入带数字签名和时间戳的 C2PA 元数据；用户可通过检测 API 或公开验证页检查。Vibe 中除 OCR 与语音转写外的 Mistral 和第三方模型默认标记；Studio 与 API 默认关闭、可按组织或单次请求启用。SaaS 已可用，Private Cloud 正在推送，自托管方需自行管理水印密钥、签名证书和历史验证材料。",
+    why: "合规正在从“声明由 AI 生成”变成可在推理层实施、跨工具验证的产品能力。团队需要同时测试标记对质量和延迟的影响、编辑与转码后的存活率、密钥轮换、误报漏报，以及 API 默认关闭带来的合规配置风险。",
+  },
+  {
+    id: "anthropic-logic-bug-discovery-2026-12-03",
+    title: "Finding logic bugs without general-purpose bug oracles",
+    source: "Anthropic",
+    url: "https://www.anthropic.com/research/finding-logic-bugs",
+    date: "2026-12-03",
+    time: "09:01",
+    stars: 4,
+    topic: "研究",
+    brief: "Anthropic 发现普通智能体代码审查比复杂 fuzzing 或符号执行组合更擅长盲找逻辑漏洞，并披露多个已报告或修补的真实问题。",
+    summary:
+      "Anthropic Frontier Red Team 于 12 月 2 日发布 21 个历史逻辑漏洞基准，覆盖 SQLite、zstd、brotli 与 image-png。Claude Mythos 5 在不知道漏洞提示的盲测中，标准 Claude Code 智能体审查找回 11 个，非正式正确性证明找回 8 个，而 LLM 驱动 fuzzing 与符号执行均为 0；研究还报告在 Caliptra、macOS、Rust 编译器和 eBPF 中发现此前未知问题，其中部分已获 CVE 或修补。历史漏洞存在训练记忆与基准规模小等限制，结果来自 Anthropic 自评。",
+    why: "安全智能体的价值可能来自开放式假设生成与按目标选择工具，而不是堆叠更复杂的固定管线。研发团队应先建立可复现 PoC、去重、披露和人工复核闭环，再把模型发现数量当作安全收益。",
+  },
+  {
+    id: "aws-ops-agent-code-risk-ga-2026-12-03",
+    title: "AWS Ops Agent code change risk analysis is now generally available",
+    source: "AWS",
+    url: "https://aws.amazon.com/about-aws/whats-new/2026/12/ops-agent-code-change-analysis/",
+    date: "2026-12-03",
+    time: "09:00",
+    stars: 4,
+    topic: "开发者",
+    brief: "AWS Ops Agent 的代码变更风险分析正式可用，用生产拓扑、权限与数据流上下文在合并前评估代码风险。",
+    summary:
+      "AWS 于 12 月 2 日宣布 Ops Agent 代码变更风险分析 GA。它学习已连接仓库和运行环境的依赖与应用拓扑，检查变更是否会破坏监控指标、告警、IAM 或资源策略及目标环境的数据流；可从自定义智能体、聊天、Webhook 或自动 PR 审查触发。团队可按分支选择较快的静态分析或更深的验证测试，并通过 `.aws-code-review.yaml` 配置；该能力覆盖 Ops Agent 已上线的商业区域，2027 年 2 月 2 日前不另收费，此后两种审查分别计费。",
+    why: "代码审查开始把仓库语义与生产环境事实合并，弥补通用编码智能体看不到运行时依赖的盲区。产品与平台团队应验证发现的可解释性、环境访问最小权限、测试副作用、误报率和收费后的单位 PR 成本。",
+  },
+  {
     id: "amazon-ergo-10-open-weights-2026-12-02",
     title: "Amazon Ergo-1.0",
     source: "Amazon Bedrock",
@@ -939,7 +1023,7 @@ const STORY_DATES = Array.from(new Set(STORIES.map((story) => story.date)))
   .sort((a, b) => b.localeCompare(a))
   .slice(0, 7);
 const CURRENT_DATE = STORY_DATES[0];
-const CURATED_AT = "14:20";
+const CURATED_AT = "09:05";
 
 function dateParts(date: string) {
   const value = new Date(`${date}T00:00:00+08:00`);
@@ -1139,7 +1223,7 @@ export default function Home() {
                 </p>
                 {activeDate === CURRENT_DATE && (
                   <p className="editor-note">
-                    截至 14:20 的过去 24 小时核验后，收录 6 条来自官方产品文档、公司新闻室与研究博客的独立更新；同场发布按事件去重，发布方性能数字均注明测试边界或尚待独立复现，预览与路线图不作已上线处理。未使用社交平台传闻或无法追溯的二手消息补数。
+                    截至 09:05 的过去 24 小时核验后，收录 6 条来自官方产品公告、公司新闻室与研究报告的独立更新；同场发布按事件去重，发布方性能数字均注明评测边界或尚待独立复现，逐步推送、地域差异与路线图不作全面可用处理。未使用社交平台传闻或无法追溯的二手消息补数。
                   </p>
                 )}
               </div>
