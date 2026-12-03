@@ -26,7 +26,7 @@ const STORIES: Story[] = [
     source: "OpenAI",
     url: "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/",
     date: "2026-12-03",
-    time: "09:05",
+    time: "16:34",
     stars: 5,
     topic: "产品",
     brief: "OpenAI 把可持续工作、主动跟进并使用云端电脑的 Dots 扩展到全球 ChatGPT Plus，并扩大至欧洲多地区与更多商业计划。",
@@ -40,7 +40,7 @@ const STORIES: Story[] = [
     source: "AWS",
     url: "https://aws.amazon.com/about-aws/whats-new/2026/12/ai-factories-frontiermodels-on-premises/",
     date: "2026-12-03",
-    time: "09:04",
+    time: "16:33",
     stars: 5,
     topic: "基础设施",
     brief: "AWS AI Factories 让 Claude 与 OpenAI 模型经 Bedrock API 在客户自有数据中心运行，瞄准主权、监管与高敏感数据场景。",
@@ -54,7 +54,7 @@ const STORIES: Story[] = [
     source: "Allen Institute for AI",
     url: "https://allenai.org/blog/molmoweb2",
     date: "2026-12-03",
-    time: "09:03",
+    time: "16:32",
     stars: 5,
     topic: "开源",
     brief: "Ai2 开放 MolmoWeb 2 的 4B、9B、27B 权重、数据与训练代码，给视觉网页智能体提供可复现的 SFT、异步 RL 和安全训练配方。",
@@ -68,7 +68,7 @@ const STORIES: Story[] = [
     source: "Mistral",
     url: "https://mistral.ai/news/content-authenticity/",
     date: "2026-12-03",
-    time: "09:02",
+    time: "16:31",
     stars: 4,
     topic: "安全",
     brief: "Mistral 上线生成内容水印、C2PA 签名元数据、检测 API 与公开验证页，并在 Vibe 默认开启输出标记。",
@@ -82,7 +82,7 @@ const STORIES: Story[] = [
     source: "Anthropic",
     url: "https://www.anthropic.com/research/finding-logic-bugs",
     date: "2026-12-03",
-    time: "09:01",
+    time: "16:30",
     stars: 4,
     topic: "研究",
     brief: "Anthropic 发现普通智能体代码审查比复杂 fuzzing 或符号执行组合更擅长盲找逻辑漏洞，并披露多个已报告或修补的真实问题。",
@@ -96,7 +96,7 @@ const STORIES: Story[] = [
     source: "AWS",
     url: "https://aws.amazon.com/about-aws/whats-new/2026/12/ops-agent-code-change-analysis/",
     date: "2026-12-03",
-    time: "09:00",
+    time: "16:29",
     stars: 4,
     topic: "开发者",
     brief: "AWS Ops Agent 的代码变更风险分析正式可用，用生产拓扑、权限与数据流上下文在合并前评估代码风险。",
@@ -1023,7 +1023,7 @@ const STORY_DATES = Array.from(new Set(STORIES.map((story) => story.date)))
   .sort((a, b) => b.localeCompare(a))
   .slice(0, 7);
 const CURRENT_DATE = STORY_DATES[0];
-const CURATED_AT = "09:05";
+const CURATED_AT = "16:34";
 
 function dateParts(date: string) {
   const value = new Date(`${date}T00:00:00+08:00`);
@@ -1223,7 +1223,7 @@ export default function Home() {
                 </p>
                 {activeDate === CURRENT_DATE && (
                   <p className="editor-note">
-                    截至 09:05 的过去 24 小时核验后，收录 6 条来自官方产品公告、公司新闻室与研究报告的独立更新；同场发布按事件去重，发布方性能数字均注明评测边界或尚待独立复现，逐步推送、地域差异与路线图不作全面可用处理。未使用社交平台传闻或无法追溯的二手消息补数。
+                    截至 16:34 的过去 24 小时核验后，收录 6 条来自官方产品公告、公司新闻室与研究报告的独立更新；同场发布按事件去重，发布方性能数字均注明评测边界或尚待独立复现，逐步推送、地域差异与路线图不作全面可用处理。未使用社交平台传闻或无法追溯的二手消息补数。
                   </p>
                 )}
               </div>
