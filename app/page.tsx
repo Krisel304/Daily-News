@@ -26,7 +26,7 @@ const STORIES: Story[] = [
     source: "OpenAI",
     url: "https://openai.com/index/how-we-measure-alignment/",
     date: "2026-12-04",
-    time: "14:45",
+    time: "14:39",
     stars: 5,
     topic: "安全",
     brief: "OpenAI 把前沿模型对齐证据拆成静态评测、训练与部署监控、以及智能体对抗审计三层，并公开各自会失效的边界。",
@@ -40,7 +40,7 @@ const STORIES: Story[] = [
     source: "Meta",
     url: "https://about.fb.com/news/2026/12/meet-muse-charm-the-on-the-go-device-made-just-for-your-muse/",
     date: "2026-12-04",
-    time: "14:44",
+    time: "14:38",
     stars: 5,
     topic: "产品",
     brief: "Meta 推出 299 美元的 Muse Charm，把个人智能体装进带指纹、双摄与 5G 的独立口袋设备，首批仅在美国限量销售。",
@@ -54,7 +54,7 @@ const STORIES: Story[] = [
     source: "OpenEuroLLM",
     url: "https://openeurollm.eu/blog/prelude-announcement",
     date: "2026-12-04",
-    time: "14:43",
+    time: "14:37",
     stars: 5,
     topic: "开源",
     brief: "OpenEuroLLM 发布 9B 稠密基础模型 Prelude，并把权重、中间检查点、训练数据、代码、日志与评测以 Apache 2.0 成套开放。",
@@ -68,7 +68,7 @@ const STORIES: Story[] = [
     source: "Tencent Hunyuan",
     url: "https://github.com/Tencent-Hunyuan/Hy-Embodied-Apexio-1.0",
     date: "2026-12-04",
-    time: "14:42",
+    time: "14:36",
     stars: 4,
     topic: "物理 AI",
     brief: "腾讯开放 Apexio 代码与预训练权重，用常驻感知动作层、按需快慢认知和反射控制降低机器人持续运行的高阶推理开销。",
@@ -82,7 +82,7 @@ const STORIES: Story[] = [
     source: "Salesforce",
     url: "https://huggingface.co/blog/salesforce-sovereign-intelligence/sov-omni-1-mini",
     date: "2026-12-04",
-    time: "14:41",
+    time: "14:35",
     stars: 4,
     topic: "语音",
     brief: "Salesforce 开放 SOV‑Omni‑1‑Mini 权重，把语音理解、推理与工具调用合入 Gemma 4 31B 底座，面向可私有部署的语音智能体。",
@@ -96,7 +96,7 @@ const STORIES: Story[] = [
     source: "Databricks",
     url: "https://www.databricks.com/blog/beyond-semantic-model-composable-metrics-ai-agents",
     date: "2026-12-04",
-    time: "14:40",
+    time: "14:34",
     stars: 4,
     topic: "企业",
     brief: "Databricks 给 Unity Catalog Semantics 增加查询时指标连接和关系约束，让智能体在不预建巨型语义模型的情况下组合受治理业务口径。",
@@ -1107,7 +1107,7 @@ const STORY_DATES = Array.from(new Set(STORIES.map((story) => story.date)))
   .sort((a, b) => b.localeCompare(a))
   .slice(0, 7);
 const CURRENT_DATE = STORY_DATES[0];
-const CURATED_AT = "14:45";
+const CURATED_AT = "14:39";
 
 function dateParts(date: string) {
   const value = new Date(`${date}T00:00:00+08:00`);
@@ -1307,7 +1307,7 @@ export default function Home() {
                 </p>
                 {activeDate === CURRENT_DATE && (
                   <p className="editor-note">
-                    截至 14:45 的过去 24 小时核验后，收录 6 条来自官方研究说明、公司新闻室、产品博客与开放仓库的独立更新；按事件去重，发布方性能数字均注明评测边界或尚待独立复现，Beta、限量销售、未来版本与许可证依赖不作全面可用处理。未使用社交平台传闻或无法追溯的二手消息补数。
+                    截至 14:39 的过去 24 小时核验后，收录 6 条来自官方研究说明、公司新闻室、产品博客与开放仓库的独立更新；按事件去重，发布方性能数字均注明评测边界或尚待独立复现，Beta、限量销售、未来版本与许可证依赖不作全面可用处理。未使用社交平台传闻或无法追溯的二手消息补数。
                   </p>
                 )}
               </div>
