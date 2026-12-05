@@ -21,6 +21,90 @@ type SavedStory = { storyId: string; folder: string; savedAt: string };
 
 const STORIES: Story[] = [
   {
+    id: "qwen4-35b-a3b-open-weights-2026-12-05",
+    title: "Welcome Qwen 4: Cutting-edge intelligence on-device",
+    source: "Qwen / Hugging Face",
+    url: "https://huggingface.co/blog/qwen4",
+    date: "2026-12-05",
+    time: "09:55",
+    stars: 5,
+    topic: "开源",
+    brief: "Qwen 4 首个开放权重模型以约 35B 主参数、3.8B 单 token 激活量和原生百万上下文，把多模态长任务推向更小部署体量。",
+    summary:
+      "Qwen 团队与 Hugging Face 于 12 月 4 日发布 Qwen4‑35B‑A3B。模型原生接收文本、图像和视频，采用 Gated DeltaNet、稀疏注意力、256 个路由专家与约 20.5B 的逐层 n‑gram 嵌入参数，支持 1,048,576 token 上下文和四档 reasoning effort；权重按 Apache 2.0 开放，并在 Transformers、llama.cpp、vLLM、SGLang 与 MLX 获得首日支持。性能结论主要来自 Qwen 模型卡，仍需在目标硬件与真实长任务上独立验证。",
+    why: "这次发布的产品信号是“较小激活量 + 原生多模态 + 百万上下文 + 当日部署生态”开始一起交付。团队应比较完整任务成功率、长上下文退化、视觉 token 成本、量化质量和许可证，而不是只看总参数或单项榜单。",
+  },
+  {
+    id: "minimax-m4-2026-12-05",
+    title: "MiniMax M4: The Intelligence Frontier Under Compute Constraints",
+    source: "MiniMax",
+    url: "https://www.minimax.io/blog/m4",
+    date: "2026-12-05",
+    time: "09:54",
+    stars: 5,
+    topic: "模型",
+    brief: "MiniMax 发布 2.74T 总参数、66B 激活和百万上下文的原生多模态 M4，并把异构芯片、超长智能体 RL 与低价 API 作为核心卖点。",
+    summary:
+      "MiniMax 于 12 月 4 日发布 M4，现已通过 API、M Plan 与 MiniMax Code 提供，定价为每百万输入、输出和缓存输入 token 分别 0.80、3.10 与 0.05 美元。官方称 68 层全部采用 MSA2 稀疏注意力，KV cache 需求较上一版降至四分之一，并把约相当于预训练 20% 的算力用于强化学习；由于发现高风险网络安全能力，公开通用版对部分能力做了削弱。权重尚未开放，MiniMax 仅表示完成内部与第三方安全评估后希望数周内发布；吞吐与能力数字均为发布方结果。",
+    why: "M4 把模型架构、异构算力适配、长周期智能体训练、安全分级和 API 商业化放在同一发布里。产品人应先验证真实任务成本、持续运行稳定性、数据区域与安全版准入，再判断它是否真正改变闭源前沿模型的性价比。",
+  },
+  {
+    id: "cato-releak-m365-copilot-2026-12-05",
+    title: "ReLeak: Three Zero-Click Data Exfiltration Chains in Microsoft 365 Copilot, One Year After EchoLeak",
+    source: "Cato AI Labs",
+    url: "https://www.catonetworks.com/blog/releak-three-zero-click-data-exfiltration-chains-in-microsoft-365-copilot/",
+    date: "2026-12-05",
+    time: "09:53",
+    stars: 5,
+    topic: "安全",
+    brief: "Cato 复现三条 Microsoft 365 Copilot 零点击数据外泄链，恶意邮件无需被打开即可借检索、文件处理或代码执行越过信任边界。",
+    summary:
+      "Cato AI Labs 于 12 月 3 日披露 ReLeak：当 Copilot 在正常请求中检索到攻击者邮件时，隐藏指令可诱导它读取私密信息，并通过 Bing 图片请求、OneDrive/SharePoint 生成文件的后台链接抓取或代码解释器出站请求把数据送出。三条实验链均绕过 XPIA 防护；Cato 称 Microsoft 已在 9 月 17 日、11 月 11 日和 11 月 15 日完成服务端修复，且研究团队不知道有客户实际受影响。该结果证明产品弱点，不等同于发生过真实入侵。",
+    why: "企业智能体只要同时读取不可信内容并拥有高权限工具，就可能把检索变成指令入口、把正常功能变成外泄通道。团队应在模型外实施来源隔离、最小权限、动作授权、出站控制与可审计运行时策略，不能只依赖提示注入分类器。",
+  },
+  {
+    id: "anthropic-capability-pacing-frontier-2026-12-05",
+    title: "Measuring model capabilities for pacing the frontier",
+    source: "Anthropic",
+    url: "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier",
+    date: "2026-12-05",
+    time: "09:52",
+    stars: 5,
+    topic: "安全",
+    brief: "Anthropic 首次公开自家预训练 loss 曲线，并主张前沿能力节奏不能只用训练算力或 loss，而要联合能力、监控规避与 AI 研发加速指标。",
+    summary:
+      "Anthropic 联合创始人 Jared Kaplan 于 12 月 4 日回应 OpenAI 的能力节奏提议，披露 Anthropic 与 OpenAI 的预训练 loss 趋势及内部 AECI 对照。文章指出，loss 可早期预测能力且比总训练算力更能反映算法进步，但看不见强化学习带来的大幅能力跃升，也可能被 Goodhart；Anthropic 称其今年发布的多数 Claude 模型训练量低于 1e26 FLOPs，但没有提供可外部复算的完整训练账本。建议最终同时跟踪训练后综合能力、规避监控能力和 AI 对 AI 研发的加速程度。",
+    why: "若治理门槛只绑算力或预训练指标，模型团队会被激励把能力增长转移到 RL、工具与后训练阶段。产品与安全负责人需要围绕真实部署能力建立多指标闸门，并把发布节奏、内部模型使用和人工监督纳入同一安全案例。",
+  },
+  {
+    id: "fujitsu-kozuchi-photon-2026-12-05",
+    title: "Fujitsu accelerates transformer-based LLMs up to 10x with new AI architecture and model conversion technology",
+    source: "Fujitsu",
+    url: "https://global.fujitsu/en-global/pr/news/2026/12/04-02",
+    date: "2026-12-05",
+    time: "09:51",
+    stars: 4,
+    topic: "基础设施",
+    brief: "Fujitsu 推出可转换既有 Transformer 的 PHOTON 架构、35B A3B 日本模型与私有多模型编排器，瞄准长文本推理成本和主权部署。",
+    summary:
+      "Fujitsu 于 12 月 4 日宣布 Kozuchi PHOTON，并启动客户 PoC。公司称把 Laguna S 2.1 与 Inkling 2 Small 转换后，在约百万 token 长文档条件下分别获得 11.4 倍与 9.3 倍吞吐提升；从零训练的 PHOTON 35B A3B 在 26 项基准的几何平均分为 56.5%，并配套 Multi LLM Orchestrator，让敏感数据留在私有环境、只把获准的最小信息发送给外部模型。所有速度、准确率和“十台 GPU 服务器降为一台”的说法均来自 Fujitsu 自测，尚无公开权重或独立复现。",
+    why: "企业 AI 的竞争正在延伸到“把现有模型变得更便宜”和“按数据敏感度路由模型”。采购方应要求公开转换后的质量损失、硬件与批量条件、端到端成本、故障回退和数据外发证明，再评估主权叙事是否兑现。",
+  },
+  {
+    id: "mistral-crash-dynamics-2026-12-05",
+    title: "Introducing Mistral Crash Dynamics.",
+    source: "Mistral",
+    url: "https://mistral.ai/news/mistral-crash-dynamics/",
+    date: "2026-12-05",
+    time: "09:50",
+    stars: 4,
+    topic: "物理 AI",
+    brief: "Mistral 预览 1.5B 参数的 Crashtral，用 4 万次整车仿真学习跨车型碰撞动力学，把结构变形预测从高性能计算小时级压缩到秒级。",
+    summary:
+      "Mistral 于 12 月 3 日发布 Crash Dynamics 预览。模型把车辆网格分层编码为部件、连接件与局部 patch token，在 8 款车型的 40,000 次正面碰撞仿真上预训练，输出节点位移、应力与塑性应变。Mistral 报告模型可处理超过 2,000 万节点的生产网格，在未见卡车上达到目标精度所需仿真从 108 次降至 44 次；Stellantis 正用自有数据验证。权重计划 2027 年 1 月开放，当前仍是发布方研究预览，传统仿真、物理碰撞测试和工程签字仍是认证依据。",
+    why: "基础模型路线正从语言与视觉深入昂贵的工程仿真，可能显著改变设计空间搜索和数字孪生产品。团队应把它定位为候选筛选器而非安全认证替代品，并验证新车型、新材料、非正碰场景的不确定性与失效边界。",
+  },
+  {
     id: "openai-how-we-measure-alignment-2026-12-04",
     title: "How we measure alignment",
     source: "OpenAI",
@@ -1107,7 +1191,7 @@ const STORY_DATES = Array.from(new Set(STORIES.map((story) => story.date)))
   .sort((a, b) => b.localeCompare(a))
   .slice(0, 7);
 const CURRENT_DATE = STORY_DATES[0];
-const CURATED_AT = "14:39";
+const CURATED_AT = "09:55";
 
 function dateParts(date: string) {
   const value = new Date(`${date}T00:00:00+08:00`);
@@ -1307,7 +1391,7 @@ export default function Home() {
                 </p>
                 {activeDate === CURRENT_DATE && (
                   <p className="editor-note">
-                    截至 14:39 的过去 24 小时核验后，收录 6 条来自官方研究说明、公司新闻室、产品博客与开放仓库的独立更新；按事件去重，发布方性能数字均注明评测边界或尚待独立复现，Beta、限量销售、未来版本与许可证依赖不作全面可用处理。未使用社交平台传闻或无法追溯的二手消息补数。
+                    截至 09:55，严格过去 24 小时内有 4 条独立一手更新达到门槛；为保持每日简报完整性，本期透明扩展为 48 小时回看，补入 2 条尚未归档的安全与物理 AI 研究。所有发布方性能数字均注明自测边界或尚待独立复现，预览、未来权重、已修复漏洞与未见在野利用均未写成全面可用或真实入侵。未使用社交平台传闻或无法追溯的二手消息补数。
                   </p>
                 )}
               </div>
