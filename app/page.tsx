@@ -21,6 +21,90 @@ type SavedStory = { storyId: string; folder: string; savedAt: string };
 
 const STORIES: Story[] = [
   {
+    id: "openai-anthropic-cryptography-joint-statement-2026-12-06",
+    title: "Joint statement from OpenAI and Anthropic on recent advances in cryptography",
+    source: "OpenAI / Anthropic",
+    url: "https://openai.com/index/joint-statement-recent-advances-cryptography/",
+    date: "2026-12-06",
+    time: "23:44",
+    stars: 5,
+    topic: "安全",
+    brief: "OpenAI 与 Anthropic 称未发布模型分别发现了部分互联网密码学的既有数学弱点，并把自身后量子迁移提前到 2027 年上半年。",
+    summary:
+      "两家公司于 12 月 5 日联合说明，研究团队在测试未发布模型时分别发现了部分现用密码学的底层数学弱点，已向美国政府报告并限制细节访问。声明强调这些问题不是面向公众的即时威胁，不影响 NIST 后量子密码标准，也与 Anthropic 最近的格密码论文无关；两家公司正在加强最强模型的访问防护，并计划让关键系统更早、其余系统在 2027 年上半年完成迁移。公告没有披露受影响算法、攻击方法或发现时间线。",
+    why: "这是前沿模型能力首次以联合行业声明的方式直接改变大型 AI 实验室的基础安全路线图。AI 产品团队应盘点密码资产、供应商依赖与迁移证据，同时避免把被刻意保密的研究发现营销成已经可利用的现实攻击。",
+  },
+  {
+    id: "ai2-molmo3-open-vlm-2026-12-06",
+    title: "Molmo 3: Bringing 3D understanding and grounding to an open vision-language model",
+    source: "Allen Institute for AI",
+    url: "https://allenai.org/blog/molmo3",
+    date: "2026-12-06",
+    time: "23:43",
+    stars: 5,
+    topic: "开源",
+    brief: "Ai2 开放 Molmo 3 的 4B、8B 权重、训练数据与代码，把深度、表面方向、多视角对应、分割和具身推理合入同一视觉语言模型。",
+    summary:
+      "Ai2 于 12 月 3 日发布 Molmo 3。模型延续通用图像与视频理解，同时加入深度和表面法线估计、跨视角点对应、2D/3D grounding、原生分割与机器人空间推理；团队还开放 11 个新数据集、11 个评测和支持 pointing/segmentation head 的 vLLM 实现。Ai2 报告 4B 模型在 RefDepth‑Eval 得到 79.9 F1，8B 模型在 3D MVP‑Eval 得到 66.6，但这些比较主要来自发布方协议，真实机器人与新场景仍需独立复现。",
+    why: "开放视觉模型的竞争正在从识别物体推进到理解物体在哪里、是否可见以及怎样交互。机器人、AR 和 3D 产品可直接研究完整数据与训练栈，但上线前仍要验证负样本拒绝、尺度漂移、遮挡和传感器域偏移。",
+  },
+  {
+    id: "microsoft-mai-transcribe-25-2026-12-06",
+    title: "MAI Transcribe 2.5: The new frontier of speech recognition",
+    source: "Microsoft AI",
+    url: "https://microsoft.ai/news/mai-transcribe-2-5/",
+    date: "2026-12-06",
+    time: "23:42",
+    stars: 5,
+    topic: "语音",
+    brief: "Microsoft 发布覆盖 65 种语言、支持 1 万关键词和说话人分离的 MAI Transcribe 2.5，并把批量转写价格压到每小时 0.10 美元。",
+    summary:
+      "Microsoft AI 于 12 月 3 日上线 MAI Transcribe 2.5，可通过 Microsoft Foundry、OpenRouter、Microsoft Labs 与 Vercel 使用。模型支持 65 种语言、自动语言检测、逐词时间戳和最多 10,000 个自定义关键词；官方称一小时音频可在 6 秒内处理，在 64 种语言的 FLEURS 测试平均 WER 为 4.5%，复杂会议的说话人归属错误相对上一代降低 66%。价格为每小时 0.10 美元，但模型页标注该价格为年末前的限时价格，速度和多数质量数字来自 Microsoft 测试。",
+    why: "转写模型正把多语种、领域词表、说话人分离和极低批处理成本打包成一个 API，直接影响会议、客服、医疗记录与语音智能体的单位经济。团队应使用真实口音、噪声、混语和敏感词盲测，并提前确认促销结束后的成本。",
+  },
+  {
+    id: "black-forest-labs-flux-31-image-2026-12-06",
+    title: "Introducing FLUX 3.1 Image",
+    source: "Black Forest Labs",
+    url: "https://bfl.ai/blog/flux-3-1",
+    date: "2026-12-06",
+    time: "23:41",
+    stars: 4,
+    topic: "多模态",
+    brief: "Black Forest Labs 上线 FLUX 3.1 Image，以约 3 秒生成编辑、遮罩修改、多参考一致性和最高 4K 输出瞄准规模化创意生产。",
+    summary:
+      "Black Forest Labs 于 12 月 3 日在 Image Studio 与 BFL API 发布 FLUX 3.1 Image。模型把文生图与编辑放进同一接口，支持遮罩局部修改、边界框放置、指定十六进制颜色、多参考生成、图中文字改写以及最高 4K／16MP 输出；1MP 的 fast 与 quality 模式分别定价 0.015 和 0.030 美元。BFL 宣称其质量高于 Nano Banana 2.1、生成和编辑约需 3 秒，这些速度与质量比较来自发布方展示，4K 和复杂工作流需要单独测量。",
+    why: "生成图像产品的差异化正在从单张效果转向局部可控编辑、品牌资产一致性、延迟和批量成本。团队应按真实分辨率测试文字、人物一致性、遮罩边缘、失败重试与内容安全，而不是直接外推 1MP 演示数字。",
+  },
+  {
+    id: "google-commitment-tuning-reasoning-2026-12-06",
+    title: "Commitment tuning: Training reasoning models without annotated rationales",
+    source: "Google Research",
+    url: "https://research.google/blog/commitment-tuning-training-reasoning-models-without-annotated-rationales/",
+    date: "2026-12-06",
+    time: "23:40",
+    stars: 4,
+    topic: "研究",
+    brief: "Google 提出 commitment tuning 与 GARL，用一个连续参数连接 SFT 和 RLVR，让推理模型只凭问答对跨过冷启动而不依赖标注推理轨迹。",
+    summary:
+      "Google Research 于 12 月 4 日提出 JQ 损失族：commitment 参数 q 从低到高连续连接可验证奖励强化学习与正确答案的边际似然，并按模型当前成功概率放大困难样本梯度。由此得到的 GARL 从输入输出对采样推理轨迹，不需要人工标注 rationale。团队在 Qwen 3 0.6B／8B 和 Gemma 4 E4B、FinQA／HotPotQA／MuSiQue 上报告出现可预测的冷启动相变，并在 20% 错标实验中显示中间 q 比 q=1 更抗噪；除部分小模型实验外，多数设置仍是单次运行。",
+    why: "如果能跨任务复现，这条路线可降低机器人、科学和跨模态任务中难以书写推理轨迹的后训练成本。研究与产品团队应关注 q 的验证集选择、答案可验证性、单次运行波动和从文本问答迁移到真实动作空间后的稳定性。",
+  },
+  {
+    id: "gemini4-durable-implicit-caching-2026-12-06",
+    title: "Durable implicit caching (SSD) for Gemini 4 models",
+    source: "Google AI for Developers",
+    url: "https://aistudio.google.com/docs/changelog#12-04-2026",
+    date: "2026-12-06",
+    time: "23:39",
+    stars: 4,
+    topic: "开发者",
+    brief: "Gemini 4 可把被逐出的隐式缓存前缀加密保存到 SSD 最长 12 小时，提高长上下文重复请求的缓存命中率且不收存储费。",
+    summary:
+      "Google 于 12 月 4 日更新 Gemini API：Gemini 4 模型现在可把从内存逐出的隐式缓存前缀写入加密持久存储，并最多保留 12 小时，以提高重复长前缀的命中率；该持久层不额外收取存储费。获得零数据保留（ZDR）例外批准的项目不会使用 SSD，仍只在内存中缓存。公告没有承诺必定保留 12 小时，也没有给出逐请求关闭持久缓存或区分内存与 SSD 命中的新接口。",
+    why: "长系统提示、固定工具定义和多轮智能体的成本高度依赖缓存是否稳定命中，但缓存同时改变数据驻留假设。产品团队应重测真实节省、前缀一致性与闲置间隔，并让隐私评审明确区分 `store` 设置、隐式缓存和 ZDR。",
+  },
+  {
     id: "qwen4-35b-a3b-open-weights-2026-12-05",
     title: "Welcome Qwen 4: Cutting-edge intelligence on-device",
     source: "Qwen / Hugging Face",
@@ -1191,7 +1275,7 @@ const STORY_DATES = Array.from(new Set(STORIES.map((story) => story.date)))
   .sort((a, b) => b.localeCompare(a))
   .slice(0, 7);
 const CURRENT_DATE = STORY_DATES[0];
-const CURATED_AT = "09:55";
+const CURATED_AT = "23:44";
 
 function dateParts(date: string) {
   const value = new Date(`${date}T00:00:00+08:00`);
@@ -1391,7 +1475,7 @@ export default function Home() {
                 </p>
                 {activeDate === CURRENT_DATE && (
                   <p className="editor-note">
-                    截至 09:55，严格过去 24 小时内有 4 条独立一手更新达到门槛；为保持每日简报完整性，本期透明扩展为 48 小时回看，补入 2 条尚未归档的安全与物理 AI 研究。所有发布方性能数字均注明自测边界或尚待独立复现，预览、未来权重、已修复漏洞与未见在野利用均未写成全面可用或真实入侵。未使用社交平台传闻或无法追溯的二手消息补数。
+                    截至 23:44，严格过去 24 小时内仅 1 条独立一手更新达到门槛；为保持每日简报完整性，本期透明扩展为周末 96 小时回看，补入 5 条 12 月 3–4 日尚未归档的模型、语音、开发者与训练研究。所有发布方性能和价格数字均标注自测、限时或尚待独立复现的边界，未披露的密码学细节也没有被推断为已经可利用的现实攻击。未使用社交平台传闻或无法追溯的二手消息补数。
                   </p>
                 )}
               </div>
