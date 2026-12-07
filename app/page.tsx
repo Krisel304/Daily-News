@@ -21,6 +21,90 @@ type SavedStory = { storyId: string; folder: string; savedAt: string };
 
 const STORIES: Story[] = [
   {
+    id: "youtube-ai-music-artist-protections-2026-12-07",
+    title: "How we're protecting and rewarding artists as AI changes music",
+    source: "YouTube",
+    url: "https://blog.youtube/news-and-events/youtube-ai-music-artist-protections/",
+    date: "2026-12-07",
+    time: "16:11",
+    stars: 5,
+    topic: "政策",
+    brief: "YouTube 开始把全 AI 生成曲目排除出音乐订阅分成，并向参与艺人开放歌声仿冒检测与下架选择。",
+    summary:
+      "YouTube 于 12 月 4 日宣布三项音乐生态调整：正在推出歌唱声音相似性检测，自动扫描模拟参与艺人声音的 AI 内容，由艺人决定申请移除或保留；正在把完全由 AI 生成的曲目排除出订阅收入分配；推荐系统将降低低质量 AI 音乐传播，并继续标记 AI 在创作中占重要部分的歌曲。公告没有给出全面上线日期，也未说明广告收入是否适用，因此不能把规则外推到所有变现渠道。",
+    why: "生成式音乐平台的竞争正从模型质量进入身份权、分发与收入资格。内容产品需要把创作来源、声音授权、申诉、检测误差和不同收入渠道的规则做成可审计的产品机制，而不是只添加一个 AI 标签。",
+  },
+  {
+    id: "higurashi-haru-122b-preview-2026-12-07",
+    title: "Haru-122B-A10B-Preview is out!",
+    source: "Higurashi AI",
+    url: "https://github.com/higurashi-ai/haru",
+    date: "2026-12-07",
+    time: "16:10",
+    stars: 4,
+    topic: "语音",
+    brief: "Higurashi AI 开放 122B 总参数、10B 激活的全双工语音模型 Haru 预览版，可在模型说话时持续听取并响应用户。",
+    summary:
+      "Higurashi AI 于 12 月 3 日开放 Haru‑122B‑A10B‑Preview 的权重与推理代码。模型基于 Qwen 3.5 122B A10B 继续训练，以 7.5Hz、每 133ms 同时接收用户音频并生成自身音频与文本，支持英语、西班牙语、葡萄牙语、德语、法语、中文、日语、俄语和韩语。官方提供 BF16、NVFP4 与 GGUF：GGUF 默认配置经团队在 24GB RTX 4090 加 64GB 内存上测试。项目明确把它定位为研究预览，不保证事实或指令遵循，并要求只使用有权使用的参考声音。",
+    why: "全双工交互把语音智能体从轮流问答推进到可插话、可重叠的实时对话，也同步放大声音克隆、延迟与对话控制风险。团队应测试打断恢复、噪声、多人声、事实可靠性、授权留痕和冒充防护。",
+  },
+  {
+    id: "google-medgemma-2-2026-12-07",
+    title: "Introducing MedGemma 2: our most advanced open model for healthcare",
+    source: "Google",
+    url: "https://blog.google/innovation-and-ai/technology/health/medgemma-2/",
+    date: "2026-12-07",
+    time: "16:09",
+    stars: 5,
+    topic: "医疗",
+    brief: "Google 发布 MedGemma 2 的 26B MoE 与端侧 E4B 版本，把工具调用、医疗影像、临床指南 grounding 和离线部署放进开放模型。",
+    summary:
+      "Google 于 12 月 3 日发布基于 Gemma 4 的 MedGemma 2。26B MoE 推理时激活 4B 参数，覆盖临床推理、摘要、影像和工具使用；E4B 面向手机、平板与笔记本的完全离线部署。模型可帮助系统发现缺失信息、调用获准的病历工具、计算临床评分并引用院内指南，权重已通过 Hugging Face、LiteRT-LM、llama.cpp、Ollama、Unsloth 与 MLX 提供。Google 明确要求临床人员监督与本地验证；开放权重不等同于获批医疗器械或可直接用于诊断。",
+    why: "医疗 AI 的产品边界正从回答问题扩展到受控工具链和数据驻留。团队必须把本地指南适配、患者隐私、引用可追溯、医生复核、亚群体表现和监管验证作为上线条件，而不是只比较公开医学问答分数。",
+  },
+  {
+    id: "google-gemini-tasks-mena-2026-12-07",
+    title: "Tasks in Gemini, now available to all Gemini users in MENA at no cost",
+    source: "Google MENA",
+    url: "https://blog.google/intl/en-mena/product-updates/explore-get-answers/tasks-in-gemini-now-available-to-all-gemini-users-in-mena-at-no-cost/",
+    date: "2026-12-07",
+    time: "16:08",
+    stars: 4,
+    topic: "产品",
+    brief: "Google 向中东和北非符合条件的 Gemini 用户免费开放 Tasks，让多步和周期任务在隔离云环境中跨 Workspace 与公开网页持续运行。",
+    summary:
+      "Google MENA 于 12 月 3 日宣布，阿拉伯地区符合条件的 Gemini 用户可免费从 Chat 切换到 Task，委派一次性或周期性多步工作。Tasks 可跨 Gmail、Calendar、Docs、Sheets、Drive 与公开网页准备简报、维护预算、监控价格和起草待确认邮件，也能做带引用研究并输出文件。任务在每个账户独享的硬件隔离虚拟机中运行，加入提示注入过滤与 Safe Browsing，并在关键步骤前暂停确认；公告没有列出逐国资格、使用限额或收费结束时间。",
+    why: "通用智能体的分发正在从高价订阅走向区域免费入口，竞争焦点会落在连接器覆盖、后台持续运行和敏感动作确认。产品团队应持续测量权限最小化、提示注入、任务取消、失败恢复、地域限制与真实完成率。",
+  },
+  {
+    id: "nvidia-nemotron-35-bolt-e2b-2026-12-07",
+    title: "NVIDIA-Nemotron-3.5-Bolt-E2B-2GB",
+    source: "NVIDIA / Hugging Face",
+    url: "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E2B-2GB",
+    date: "2026-12-07",
+    time: "16:07",
+    stars: 4,
+    topic: "开源",
+    brief: "NVIDIA 开放约 2B 有效参数、4GB GGUF 的 Nemotron 3.5 Bolt E2B，面向低延迟本地语音、设备助手和嵌入式界面。",
+    summary:
+      "NVIDIA 于 12 月 4 日发布从 Gemma 4 E2B-it 继续后训练的 Nemotron 3.5 Bolt E2B。模型总参数约 5B、有效参数 2B，Q4_K_M GGUF 约 4.09GB，支持 64K 输入与输出上下文、可开关推理和对话模式，并用较大的 Bolt E4B 进行 on-policy distillation。模型卡列出 H100、H200、GB200、RTX 5090、DGX/RTX Spark、Jetson Orin 与 Thor 测试硬件，权重采用 OpenMDW 1.1 而非标准开源许可证，llama.cpp 配方仍标为待发布；发布页没有提供足以独立比较的完整基准。",
+    why: "小型端侧模型开始同时交付工具调用、可控推理和语音友好输出，为隐私敏感、低延迟设备助手提供更现实的底座。团队需要验证实际内存、首 token 延迟、工具正确率、多语言质量以及 OpenMDW 的再分发和衍生使用边界。",
+  },
+  {
+    id: "tsmc-arizona-fab-5-2026-12-07",
+    title: "TSMC Celebrates Continued U.S. Expansion",
+    source: "TSMC",
+    url: "https://pr.tsmc.com/english/news/3358",
+    date: "2026-12-07",
+    time: "16:06",
+    stars: 5,
+    topic: "基础设施",
+    brief: "TSMC 在亚利桑那州第五座先进晶圆厂动工，并把 4nm、3nm、2nm、A14 与先进封装纳入同一美国制造园区。",
+    summary:
+      "TSMC 于 12 月 4 日宣布亚利桑那第五座先进晶圆厂动工，同时启用扩建后的凤凰城南园区总体规划。公司称南北园区合计约 2,000 英亩，规划覆盖 4nm、3nm、2nm 和未来 A14 制程，并配套美国本地先进封装，以响应 AI、高性能计算与移动芯片需求。新闻稿将整体称为数千亿美元、多年建设计划，并预计带来超过 40,000 个建设岗位、18,000 名现场员工和 20,000 个间接岗位；它没有给出第五厂的投产时间、具体月产能或客户分配。",
+    why: "AI 算力瓶颈不仅在 GPU 设计，也在先进制程、封装、地域集中度和多年产能爬坡。产品与基础设施负责人应把节点可用性、封装能力、交期、供应链地域风险和锁定成本纳入长期算力规划。",
+  },
+  {
     id: "openai-anthropic-cryptography-joint-statement-2026-12-06",
     title: "Joint statement from OpenAI and Anthropic on recent advances in cryptography",
     source: "OpenAI / Anthropic",
@@ -1275,7 +1359,7 @@ const STORY_DATES = Array.from(new Set(STORIES.map((story) => story.date)))
   .sort((a, b) => b.localeCompare(a))
   .slice(0, 7);
 const CURRENT_DATE = STORY_DATES[0];
-const CURATED_AT = "23:44";
+const CURATED_AT = "16:11";
 
 function dateParts(date: string) {
   const value = new Date(`${date}T00:00:00+08:00`);
@@ -1475,7 +1559,7 @@ export default function Home() {
                 </p>
                 {activeDate === CURRENT_DATE && (
                   <p className="editor-note">
-                    截至 23:44，严格过去 24 小时内仅 1 条独立一手更新达到门槛；为保持每日简报完整性，本期透明扩展为周末 96 小时回看，补入 5 条 12 月 3–4 日尚未归档的模型、语音、开发者与训练研究。所有发布方性能和价格数字均标注自测、限时或尚待独立复现的边界，未披露的密码学细节也没有被推断为已经可利用的现实攻击。未使用社交平台传闻或无法追溯的二手消息补数。
+                    截至 16:11，严格过去 24 小时内没有足够的独立一手重大更新达到门槛；本期透明扩展为周末 4 日回看，补入 6 条尚未归档的官方发布。所有模型性能数字均注明发布方自评、实验边界或缺少独立复现；区域免费、逐步推送、开放权重、医疗用途与晶圆厂规划均未写成全球可用、获批诊断或已形成产能。未使用社交平台传闻或无法追溯的二手消息补数。
                   </p>
                 )}
               </div>
