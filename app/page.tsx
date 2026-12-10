@@ -21,6 +21,90 @@ type SavedStory = { storyId: string; folder: string; savedAt: string };
 
 const STORIES: Story[] = [
   {
+    id: "nist-si-rmf-20-draft-2026-12-10",
+    title: "NIST Drafts Updated Super Intelligence Risk Management Framework, Seeks Public Comment",
+    source: "NIST",
+    url: "https://www.nist.gov/news-events/news/2026/12/nist-drafts-updated-super-intelligence-risk-management-framework-seeks",
+    date: "2026-12-10",
+    time: "13:45",
+    stars: 5,
+    topic: "政策",
+    brief: "NIST 发布 AI RMF 1.0 的首个更新草案，在保留四大职能和 72 个子类别的同时，把生成式与智能体系统纳入更清晰的风险治理框架。",
+    summary:
+      "NIST 于 12 月 9 日发布 SI RMF 2.0 初始公开草案，作为 2023 年 AI RMF 1.0 的后继版本。草案仍采用 Govern、Map、Measure、Manage 四项职能与 72 个子类别，并保持向后兼容，但更新了生成式和智能体架构、生命周期对应关系以及组织角色说明。按 2026 年美国行政命令，NIST 页面改用“Super Intelligence”称呼；该框架仍是自愿指南而非强制法规，公众意见征集截至 2027 年 2 月 8 日。",
+    why: "NIST RMF 常被企业采购、审计和公共部门用作共同控制语言，2.0 会影响智能体产品如何写风险登记、评测证据与责任分工。团队现在应对照草案检查既有控制映射，并把意见期视作参与规则形成的窗口，而不是把草案误写成已生效法律。",
+  },
+  {
+    id: "aws-agentcore-agentic-commerce-payments-2026-12-10",
+    title: "AgentCore payments now supports agentic commerce, with Stripe, PayPal and Amazon Pay",
+    source: "AWS",
+    url: "https://aws.amazon.com/blogs/machine-learning/agentcore-payments-now-supports-agentic-commerce-with-stripe-paypal-and-amazon-pay/",
+    date: "2026-12-10",
+    time: "13:44",
+    stars: 5,
+    topic: "产品",
+    brief: "Amazon Bedrock AgentCore Payments 正式支持对话内结账，以独立买家确认、签名 mandate 和确定性策略把模型与真实资金移动隔离。",
+    summary:
+      "AWS 于 12 月 9 日宣布 AgentCore Payments 的 agentic commerce 能力正式可用，首发连接 Stripe、PayPal 与 Amazon Pay，并支持 USD、EUR 及 INSTANT、FUTURE、SETUP 三类支付策略。智能体只能创建、查询或取消 payment intent；买家在模型无法控制的托管组件中确认商家、金额和商品数，AgentCore 再以 ES256 签名记录批准，并把购物车哈希与 mandate 绑定。支付凭据与卡片数据不会经过智能体，实际扣款由商家后端发起；地域、支付方式、拒付与欺诈效果仍需按商户实测。",
+    why: "这把“智能体能推荐”推进到“智能体能成交”，也给高风险工具调用提供了可复用的产品模式：模型提出意图，确定性后端校验，用户在隔离界面授权。电商与支付团队应重点验证幂等、权限分离、提示注入、过期授权、退款和责任归属，而不只看接入速度。",
+  },
+  {
+    id: "openai-mazda-astra-engineering-2026-12-10",
+    title: "How Mazda and OpenAI are rethinking automotive design with Astra",
+    source: "OpenAI",
+    url: "https://openai.com/index/mazda-openai-automotive-design-astra/",
+    date: "2026-12-10",
+    time: "13:43",
+    stars: 5,
+    topic: "工业",
+    brief: "OpenAI 与 Mazda 让 Astra 串联 CAD、网格划分和物理仿真，并用多智能体与代理模型探索汽车碰撞结构和整车空气动力学。",
+    summary:
+      "OpenAI 于 12 月 9 日披露与 Mazda 的工程合作：Astra 通过 Codex skills 操作 Siemens NX、HyperMesh 与 OpenFOAM，迭代设计的 crash can 在仿真中以更低重量吸收接近矩形基线两倍的能量；一次局部车头优化虽把压力损失降了 12.8%，却在高保真整车仿真中增加总阻力，随后四组多智能体方案才得到估计低 9.3% 的整车阻力。Astra 构建的代理模型在 400 辆公开样本上报告 0.95% 平均阻力误差，但所有数字来自合作方仿真，不等同于量产验证或公开产品能力。",
+    why: "案例最有价值的不是单一增益，而是展示智能体如何在真实专业工具链中提出设计、运行昂贵评测、发现局部指标与系统目标冲突，再组织并行搜索。工业 AI 团队应把高保真验证、代理模型适用域、人工工程判断和可追溯设计约束做成闭环。",
+  },
+  {
+    id: "weride-genesis-20-world-model-2026-12-10",
+    title: "WeRide Unveils GENESIS 2.0, Advancing World Models from Reconstructing Reality to Generating New Experiences",
+    source: "WeRide",
+    url: "https://ir.weride.ai/news-releases/news-release-details/weride-unveils-genesis-20-advancing-world-models-reconstructing",
+    date: "2026-12-10",
+    time: "13:42",
+    stars: 4,
+    topic: "具身",
+    brief: "WeRide GENESIS 2.0 用可控变量、多分支 rollout、最长两分钟闭环仿真和对抗压力测试批量生成自动驾驶长尾经验。",
+    summary:
+      "WeRide 于 12 月 9 日发布 GENESIS 2.0，面向 L4 Robotaxi 与 L2++／L3 ADAS，把道路、交通参与者、天气和自车策略设为可组合变量，并从同一初始场景并行推演多种未来。公司称每个平行世界可连续闭环仿真最长两分钟，生成结果可直接用于训练、回归与功能安全验证；相较 1.0，官方报告场景生成效率提高 100%、长尾场景成本降低 50%、覆盖提高 500%，新城市适配可从 8–10 个月缩至最快 3–4 个月。这些均为发布方数据，尚缺独立安全验证。",
+    why: "物理 AI 的竞争正在从模型本身转向可控、可验证且能持续生产稀有经验的数据工厂。自动驾驶与机器人团队应关注仿真到真实的分布差异、物理一致性、失败场景覆盖、传感器配置和监管证据，不能把生成规模直接等同于安全提升。",
+  },
+  {
+    id: "huggingface-recall-eval-agent-memory-2026-12-10",
+    title: "Can Your Agent's Memory Find the Answer? Introducing recall-eval",
+    source: "Hugging Face",
+    url: "https://huggingface.co/blog/recall-eval",
+    date: "2026-12-10",
+    time: "13:41",
+    stars: 4,
+    topic: "评测",
+    brief: "Hugging Face 开放 recall-eval，用 676 个问题和真实编程智能体轨迹同时衡量跨会话记忆的召回、排序与上下文体积。",
+    summary:
+      "Hugging Face 于 12 月 9 日发布 recall-eval，包含英语、中文和葡萄牙语的 6 组数据、676 个问题，以及来自 Claude Code、Codex、Cursor、OpenCode、Gemini CLI 等工具的真实会话轨迹。问题覆盖用户决策、调查任务与测试结论，并刻意避免与答案逐字匹配；零依赖评分器报告 hit@1、hit@5、found@8、MRR 和返回字符数，防止工具靠倾倒整段历史抬高召回。官方基线显示，纯 BM25 在编程轨迹中有 19%–33% 的问题连前 30 个候选都找不到答案；随附的 funes 结果因已针对该数据调优，不能视为独立排名。",
+    why: "长期智能体是否可靠，很大程度取决于它能否找回正确决策及其证据，而不是仅仅“保存了记忆”。产品团队可用这套公开协议比较索引、混合检索、重排和上下文预算，并把来源定位与错误召回纳入上线指标。",
+  },
+  {
+    id: "ibm-cuga-events-channels-2026-12-10",
+    title: "Agents That Wake Up: How CUGA Listens, Acts and Reports Back",
+    source: "IBM Research / Hugging Face",
+    url: "https://huggingface.co/blog/ibm-research/cuga-agents-that-wake-up",
+    date: "2026-12-10",
+    time: "13:40",
+    stars: 4,
+    topic: "开源",
+    brief: "IBM 的开源 CUGA 增加 Events 与 Channels，让智能体由定时器、Webhook 或轮询唤醒，并把结果送回团队聊天线程。",
+    summary:
+      "IBM Research 于 12 月 9 日介绍 CUGA 的事件驱动架构：CRON、PUSH 与 POLL 在模型外部触发任务，Channels 把结果送到 Discord、Slack、WhatsApp、Telegram 或 CUGA Web Chat。示例 GitHub Watcher 以只读权限发送早报、Webhook 快讯和仓库问答；没有变化的轮询可在不调用模型的情况下结束。事件服务负责验证信号、保存去重状态与隔离密钥，智能体只决定输出内容。当前证据主要是开源实现和演示，尚未证明大规模投递可靠性、安全审计或节省工时。",
+    why: "主动式智能体的核心产品问题并非“会不会定时运行”，而是触发、状态、权限、去重、静默策略与投递渠道能否被独立治理。团队可借鉴这种运行时与推理层分离的架构，先从只读、高可核验的监控任务验证价值。",
+  },
+  {
     id: "interoperable-context-letter-2026-12-08",
     title: "Interoperable Context",
     source: "OpenAI / Microsoft / NVIDIA / Notion",
@@ -1443,7 +1527,7 @@ const STORY_DATES = Array.from(new Set(STORIES.map((story) => story.date)))
   .sort((a, b) => b.localeCompare(a))
   .slice(0, 7);
 const CURRENT_DATE = STORY_DATES[0];
-const CURATED_AT = "23:36";
+const CURATED_AT = "13:45";
 
 function dateParts(date: string) {
   const value = new Date(`${date}T00:00:00+08:00`);
@@ -1643,7 +1727,7 @@ export default function Home() {
                 </p>
                 {activeDate === CURRENT_DATE && (
                   <p className="editor-note">
-                    截至 23:36，严格过去 24 小时内能够确认发布时间且达到门槛的一手更新不足 5 条；本期透明扩展为 48 小时回看，收录 6 条尚未归档的官方发布。所有模型、性能和成本数字均注明发布方评测、硬件条件、限时折扣或缺少独立复现；行业承诺、区域上线、开放权重与早期研究均未写成已完成标准、全球可用或生产级能力。未使用社交平台传闻或无法追溯的二手消息补数。
+                    截至 13:45，按 12 月 9 日官方发布日期核验最近 24 小时窗口，共收录 6 条互不重复的一手更新；部分官方页面只标注日期而未提供分钟级发布时间，因此未对边界做虚假精确化。草案、自愿框架、仿真结果、发布方自测与演示架构均已明确标注，未写成已生效法规、量产验证或独立安全结论。未使用社交平台传闻或无法追溯的二手消息补数。
                   </p>
                 )}
               </div>
