@@ -21,6 +21,90 @@ type SavedStory = { storyId: string; folder: string; savedAt: string };
 
 const STORIES: Story[] = [
   {
+    id: "interoperable-context-letter-2026-12-08",
+    title: "Interoperable Context",
+    source: "OpenAI / Microsoft / NVIDIA / Notion",
+    url: "https://interoperable-context.org/letter",
+    date: "2026-12-08",
+    time: "23:36",
+    stars: 5,
+    topic: "标准",
+    brief: "OpenAI、Microsoft、NVIDIA 与 Notion 承诺采用并扩展 MCP、AGENTS.md、Agent Skills 等标准，让知识库、技能和产物可跨智能体迁移。",
+    summary:
+      "四家公司于 12 月 7 日发布 Interoperable Context 联合信，主张让用户控制的知识库、插件、技能、指令、文档与智能体产物通过共同格式在不同工具间复用；已有标准将被采用和扩展，缺失标准则由工作组共同开发。信中同时把对话历史、记忆、个性化和平台内部状态列为可合理保留在单一产品内的数据。公告尚未给出新规范、治理机构、兼容测试或交付时间表，现阶段是一项行业承诺而非已完成的互操作能力。",
+    why: "智能体的锁定点正从模型转向长期积累的上下文与工作流。产品团队应开始把技能、指令和知识资产做成可导出、可版本化的开放文件，同时等待安全边界、权限语义和一致性测试真正落地。",
+  },
+  {
+    id: "github-copilot-fusion-ga-2026-12-08",
+    title: "Copilot Fusion: #1 among coding agents, at one-third the cost",
+    source: "GitHub",
+    url: "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/",
+    date: "2026-12-08",
+    time: "23:35",
+    stars: 5,
+    topic: "开发者",
+    brief: "GitHub 将 Copilot Fusion 向全部 Copilot 计划正式开放，由系统逐轮选择模型、推理强度及单模型、级联或批评式工作流。",
+    summary:
+      "GitHub 于 12 月 7 日宣布 Copilot Fusion 从 HydraFusion 研究预览转为 GA，提供 Standard、High、Max 三档，并按每轮任务在单模型、级联评审和多模型批评之间路由。GitHub 引用 12 月 4 日的 Artificial Analysis Coding Agent Index v2.1，称 Fusion Max 以每任务 4.13 美元获得 60 分；在 Terminal-Bench 4.1 得到 71.2%。这些结果对应 Copilot CLI、特定版本与评测设置，模型组合和产品行为会变化；用户仍按实际调用模型计费，付费计划仅在 12 月 31 日前享 30% 折扣。",
+    why: "编码智能体的产品单位正在从“选一个模型”变成动态路由、验证与修复的运行时。团队应比较完整任务成功率、实际账单、延迟、缓存命中和管理员可控性，而不是把单次排行榜直接外推到自己的代码库。",
+  },
+  {
+    id: "meta-muse-eu-2026-12-08",
+    title: "Meet Muse: Your Personal AI Agent, Now in the EU",
+    source: "Meta",
+    url: "https://about.fb.com/news/2026/12/meet-muse-your-personal-ai-agent-now-in-the-eu/",
+    date: "2026-12-08",
+    time: "23:34",
+    stars: 5,
+    topic: "智能体",
+    brief: "Meta 将 Muse 向欧盟 18 岁以上用户开放，在独立云虚拟机中跨 App、WhatsApp 与连接器持续执行购物、旅行、邮件和自建工具任务。",
+    summary:
+      "Meta 于 12 月 7 日把由 Muse Spark 驱动的个人智能体扩展到欧盟 iOS、Android、muse.ai 与 WhatsApp，基础使用免费并提供更高额度订阅。Muse 可连接邮件、日历、Instagram 和本地服务，后台持续工作，并在发送邮件、购买等重要动作前请求确认；每个 Muse 使用独立云虚拟机。Meta 称对话和虚拟机数据不进入广告系统，用户可选择是否允许用交互训练 AI，含私信的交互不用于训练；公告未列出各国连接器清单、免费额度或任务成功率。",
+    why: "消费级智能体已经进入欧盟这一高监管市场，并把长期记忆、连接器、后台运行和交易确认打成一体。产品团队需要重点观察同意机制、数据驻留、失败恢复、可审计操作和免费额度如何影响真实留存。",
+  },
+  {
+    id: "cohere-transcribe-2-2026-12-08",
+    title: "Introducing Transcribe 2 — the new frontier for open-weight speech recognition",
+    source: "Cohere",
+    url: "https://cohere.com/blog/transcribe-2",
+    date: "2026-12-08",
+    time: "23:33",
+    stars: 4,
+    topic: "语音",
+    brief: "Cohere 开放 2B 的 Transcribe 2 与 450M Nano，原生支持 14 种语言、逐词时间戳、语言检测和干净／逐字转写。",
+    summary:
+      "Cohere 于 12 月 7 日按 Apache 2.0 发布两款开放权重 ASR 模型，可本地、私有云、Model Vault 或 API 部署。官方报告 Transcribe 2 在 7 个英语公开数据集平均 WER 为 4.39%，Nano 以 450M 参数达到上一代 2B 模型的准确率；两者还加入自动语言检测、逐词时间戳及 verbatim／clean 模式。吞吐和多数横向比较来自 Cohere 在 H100/H200、Fast-GPU-ASR 或官方 vLLM 镜像上的测试，覆盖 14 种语言，不应直接外推到端侧硬件、实时流或未覆盖口音。",
+    why: "开放语音模型正同时压低本地部署体量、对齐成本和检索型音视频产品的工程门槛。团队应在真实噪声、口音、混语、多人声和目标硬件上复测，并把隐私、延迟与时间戳误差纳入选型。",
+  },
+  {
+    id: "alibaba-happywan-2026-12-08",
+    title: "Alibaba Cloud Model Studio: happywan",
+    source: "Alibaba Cloud",
+    url: "https://www.alibabacloud.com/help/en/model-studio/happywan",
+    date: "2026-12-08",
+    time: "23:32",
+    stars: 4,
+    topic: "多模态",
+    brief: "阿里云上线 HappyWan，一套 API 同时支持文生视频、首尾帧、图片／视频／音频参考、视频编辑与最长 45 秒延展。",
+    summary:
+      "阿里云 Model Studio 文档于 12 月 8 日确认 HappyWan 与加速版 happywan-prime 上线。标准版接受文本、图片、视频和音频输入，支持 480P、720P、1080P，最长生成 45 秒，并覆盖首帧、尾帧、首尾帧、全模态参考生成、编辑和续写；API 文档允许最多 70 个参考输入。服务按输入与输出视频秒数、输出分辨率分别计费，例如新加坡区 1080P 输入和生成各为每秒 0.20 美元；文档未披露训练数据、公开评测、典型延迟或安全评估。",
+    why: "长视频生成正在从单提示演示转向可保持角色与声音一致性的多参考生产接口。创意产品应按完整镜头链测试一致性、音画同步、失败重试、实际双向计费与素材权利，而不是只比较最长时长。",
+  },
+  {
+    id: "ai2-vernier-weather-downscaling-2026-12-08",
+    title: "Introducing Vernier, our new model that learns how the land shapes surface weather at high resolutions",
+    source: "Allen Institute for AI",
+    url: "https://allenai.org/blog/weather-downscaling",
+    date: "2026-12-08",
+    time: "23:31",
+    stars: 4,
+    topic: "研究",
+    brief: "Ai2 开放 Vernier 代码与权重，把 NOAA 两日预报从 3 公里下采样到 100 米，并输出风、温度与露点的不确定性范围。",
+    summary:
+      "Ai2 于 12 月 7 日发布早期研究版 Vernier。模型结合 OlmoEarth 年度卫星嵌入、地形物理下采样器与北美数万气象站观测，把 NOAA HRRR 未来两日预报细化 30 倍至 100 米网格，并生成概率分布。团队在未见站点与月份上报告 10 米风、2 米温度和露点误差分别下降 59%、26% 和 38%，相较 WeatherNext3 风与温度更好、露点更差；代码、权重、数据、论文和演示已开放，但站点仅覆盖不到 0.02% 网格，结论仍需跨地区与极端事件独立验证。",
+    why: "AI 天气产品正从全球轨迹走向街区尺度的可行动风险提示，可能影响山火、城市热浪、农业和保险。产品人应把空间外推、概率校准、站点偏差和高风险决策的人类复核放在精度数字之前。",
+  },
+  {
     id: "youtube-ai-music-artist-protections-2026-12-07",
     title: "How we're protecting and rewarding artists as AI changes music",
     source: "YouTube",
@@ -1359,7 +1443,7 @@ const STORY_DATES = Array.from(new Set(STORIES.map((story) => story.date)))
   .sort((a, b) => b.localeCompare(a))
   .slice(0, 7);
 const CURRENT_DATE = STORY_DATES[0];
-const CURATED_AT = "16:11";
+const CURATED_AT = "23:36";
 
 function dateParts(date: string) {
   const value = new Date(`${date}T00:00:00+08:00`);
@@ -1559,7 +1643,7 @@ export default function Home() {
                 </p>
                 {activeDate === CURRENT_DATE && (
                   <p className="editor-note">
-                    截至 16:11，严格过去 24 小时内没有足够的独立一手重大更新达到门槛；本期透明扩展为周末 4 日回看，补入 6 条尚未归档的官方发布。所有模型性能数字均注明发布方自评、实验边界或缺少独立复现；区域免费、逐步推送、开放权重、医疗用途与晶圆厂规划均未写成全球可用、获批诊断或已形成产能。未使用社交平台传闻或无法追溯的二手消息补数。
+                    截至 23:36，严格过去 24 小时内能够确认发布时间且达到门槛的一手更新不足 5 条；本期透明扩展为 48 小时回看，收录 6 条尚未归档的官方发布。所有模型、性能和成本数字均注明发布方评测、硬件条件、限时折扣或缺少独立复现；行业承诺、区域上线、开放权重与早期研究均未写成已完成标准、全球可用或生产级能力。未使用社交平台传闻或无法追溯的二手消息补数。
                   </p>
                 )}
               </div>
