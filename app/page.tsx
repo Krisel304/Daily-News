@@ -8,6 +8,7 @@ type Story = {
   source: string;
   url: string;
   date: string;
+  publishedDate?: string;
   time: string;
   stars: number;
   topic: string;
@@ -20,6 +21,66 @@ type Note = { id: string; title: string; body: string; updatedAt: string };
 type SavedStory = { storyId: string; folder: string; savedAt: string };
 
 const STORIES: Story[] = [
+  {
+    id: "openai-gpt-63-astra-2026-12-11",
+    title: "Introducing GPT‑6.3 Astra",
+    source: "OpenAI",
+    url: "https://openai.com/index/introducing-gpt-6-3-astra/",
+    date: "2026-12-14",
+    publishedDate: "2026-12-11",
+    time: "09:00",
+    stars: 5,
+    topic: "模型",
+    brief: "OpenAI 发布 GPT‑6.3 Astra：新增原生音频与视频理解、可跨小时乃至一天运行的 persistent mode，并在 ChatGPT、Codex 与 API 逐步上线。",
+    summary:
+      "OpenAI 于 12 月 11 日发布 GPT‑6.3 Astra，并称其为面向复杂工作的旗舰模型。该模型可直接处理音频与视频；OpenAI 同时在 Codex 和 Responses API 引入 persistent mode，让模型在单个请求上投入更长时间、反复检查假设并使用前序尝试改进后续步骤。公告称它已向 ChatGPT、Codex 的 Plus、Pro、Business、Edu、Enterprise 用户逐步推出，API 名称为 gpt-6.3-astra；API 单价与 GPT‑6.2 Astra 相同。所有基准、成本和内部测试结果均为 OpenAI 报告，应在目标任务中复测。",
+    why: "这不是单纯的模型版本更替：多模态感知、长时运行与编码工具链被一起产品化。团队需要把验收从一次回答扩展到长任务的预算、检查点、可中断性、权限边界与结果验证，同时不能把厂商基准直接当成自身工作流的收益。",
+  },
+  {
+    id: "anthropic-risk-report-updates-2026-12-10",
+    title: "Updating the alignment and AI R&D risk assessments from our August Risk Report",
+    source: "Anthropic",
+    url: "https://www.anthropic.com/news/risk-report-updates",
+    date: "2026-12-14",
+    publishedDate: "2026-12-10",
+    time: "08:59",
+    stars: 5,
+    topic: "安全",
+    brief: "Anthropic 更新其风险报告：仍将灾难性失准风险评为“低”，但认为较 8 月上升；自动化 AI 研发风险则由“低”改评为“不确定”。",
+    summary:
+      "Anthropic 于 12 月 10 日发布两份 8 月风险报告更新。公司表示，灾难性失准风险仍为“低”但上升；自动化 AI 研发的灾难性风险从“低”调整为“不确定”，并将模型权重被窃取的后果列为关键原因。公司还称，已因安全与对齐改进而将下一代前沿模型的预训练推迟至 1 月，并试行在新前沿模型用于能力研究前设置 14 天等待期。上述评估与缓解措施是 Anthropic 的自我报告，非独立审计或行业通行结论。",
+    why: "前沿能力推进开始更明确地与权重安全、训练环境、评测时点和发布节奏绑定。AI 产品负责人应把供应商安全声明转化为可询问、可审计的采购问题：何时评测、谁有权放行、如何保护权重，以及出现风险信号时产品如何降级或暂停。",
+  },
+  {
+    id: "openai-cryoanalysisbench-2026-12-10",
+    title: "Reconstructing molecular structures with AI",
+    source: "OpenAI / Ligo Biosciences",
+    url: "https://openai.com/index/reconstructing-molecular-structures-with-ai/",
+    date: "2026-12-14",
+    publishedDate: "2026-12-10",
+    time: "08:58",
+    stars: 4,
+    topic: "科学",
+    brief: "OpenAI 与 Ligo Biosciences 发布 CryoAnalysisBench，用 100 个冷冻电镜任务评测智能体从原始实验数据到分子结构的分析能力。",
+    summary:
+      "OpenAI 于 12 月 10 日介绍 CryoAnalysisBench：该基准覆盖密度图重建、原子模型构建、局部分辨率提升与端到端工作流共 100 项任务，用专家产出的结构评分。公告称 GPT‑6.2 Astra 可在隔离、无互联网的 Codex harness 中处理原始显微镜电影、编写分析代码并在部分较简单样本上接近或达到专家报告的分辨率；它也指出，早期决策失误会贯穿后续流程，复杂目标的可靠性仍需提升。结果来自 OpenAI 与合作方的研究，不能等同于可用于药物发现的临床或实验验证。",
+    why: "它把“科学智能体”的价值拆成了可评分的工作流，而不是只展示一段漂亮推理。生命科学团队可借鉴其任务分解、隔离运行和专家对照，但应把可复现、实验复核、失败轨迹与数据许可作为进入真实研发流程的前提。",
+  },
+  {
+    id: "google-ai-eye-screenings-milestone-2026-12-11",
+    title: "10 years: From a landmark paper to one million AI eye screenings",
+    source: "Google Research",
+    url: "https://research.google/blog/10-years-from-a-landmark-paper-to-one-million-ai-eye-screenings/",
+    date: "2026-12-14",
+    publishedDate: "2026-12-11",
+    time: "08:57",
+    stars: 4,
+    topic: "医疗",
+    brief: "Google Research 回顾糖尿病视网膜病变筛查项目十年进展，并称其合作项目已完成逾一百万次 AI 辅助眼底筛查。",
+    summary:
+      "Google Research 于 12 月 11 日发布十周年回顾，称其与医疗合作伙伴推进的糖尿病视网膜病变筛查工作已完成超过一百万次 AI 辅助筛查。文章回顾了从 2016 年深度学习研究、临床验证到在泰国与印度等地部署的路径，并强调现场工作流、监管、转诊能力和当地合作对实际影响的重要性。该里程碑为 Google 自报，且“筛查完成量”不等于诊断准确率、改善的临床结局或可直接复制到其他医疗场景。",
+    why: "医疗 AI 的尺度并不只由模型指标决定：获批、设备、摄影质量、人工复核、转诊闭环与本地运营共同决定能否形成真实服务。面向高风险领域的产品团队应把这些交付链路当作产品本身，而不是把部署视为模型上线后的附属工作。",
+  },
   {
     id: "nist-si-rmf-20-draft-2026-12-10",
     title: "NIST Drafts Updated Super Intelligence Risk Management Framework, Seeks Public Comment",
@@ -1527,7 +1588,7 @@ const STORY_DATES = Array.from(new Set(STORIES.map((story) => story.date)))
   .sort((a, b) => b.localeCompare(a))
   .slice(0, 7);
 const CURRENT_DATE = STORY_DATES[0];
-const CURATED_AT = "13:45";
+const CURATED_AT = "09:00";
 
 function dateParts(date: string) {
   const value = new Date(`${date}T00:00:00+08:00`);
@@ -1727,7 +1788,7 @@ export default function Home() {
                 </p>
                 {activeDate === CURRENT_DATE && (
                   <p className="editor-note">
-                    截至 13:45，按 12 月 9 日官方发布日期核验最近 24 小时窗口，共收录 6 条互不重复的一手更新；部分官方页面只标注日期而未提供分钟级发布时间，因此未对边界做虚假精确化。草案、自愿框架、仿真结果、发布方自测与演示架构均已明确标注，未写成已生效法规、量产验证或独立安全结论。未使用社交平台传闻或无法追溯的二手消息补数。
+                    截至 09:00，严格核验最近 24 小时未发现足够的独立一手重大更新；因此透明扩展为 96 小时回看，仅收录 4 条可追溯、互不重复的官方发布或研究更新，未以传闻、社交平台线索或重复报道补数。厂商基准、自报里程碑与风险评估均已明确标注其证据边界，未写成独立验证、临床结论或行业共识。
                   </p>
                 )}
               </div>
@@ -1937,7 +1998,7 @@ export default function Home() {
             </div>
             <Stars count={selected.stars} />
             <h2>{selected.title}</h2>
-            <div className="source-line"><span>{selected.source}</span><span>官方来源</span><span>{selected.date}</span></div>
+            <div className="source-line"><span>{selected.source}</span><span>官方来源</span><span>{selected.publishedDate ?? selected.date}</span></div>
             <div className="sheet-section">
               <label>30 秒看懂</label>
               <p>{selected.summary}</p>
