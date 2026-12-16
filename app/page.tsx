@@ -22,6 +22,96 @@ type SavedStory = { storyId: string; folder: string; savedAt: string };
 
 const STORIES: Story[] = [
   {
+    id: "openai-skydive-macos-2026-12-14",
+    title: "Meet Skydive",
+    source: "OpenAI",
+    url: "https://openai.com/index/meet-skydive/",
+    date: "2026-12-16",
+    publishedDate: "2026-12-14",
+    time: "09:15",
+    stars: 5,
+    topic: "智能体",
+    brief: "OpenAI 推出 Skydive：ChatGPT macOS 桌面端的实时电脑操作界面，可看屏幕、点击、输入并接受语音中的即时改向。",
+    summary:
+      "OpenAI 于 12 月 14 日发布 Skydive，并开始向 EEA、英国和瑞士以外的 ChatGPT Pro macOS 用户及全球 Business Premium 用户逐步开放。它以持续桌面视频流取代传统逐张截图循环，可由语音或文字指挥并让用户随时用鼠标接管；发送消息或永久删除文件等动作会暂停请求确认。OpenAI 称屏幕图像、视频和麦克风音频不会被保存，但安全检查触发时可能保留提示词／语音转录、屏幕文字摘要和动作记录。速度与隐私表述均来自发布方，实际可靠性仍须在具体应用中验证。",
+    why: "电脑操作智能体正从网页演示走进本地桌面。产品团队应把实时可打断、动作前确认、日志最小化、敏感界面遮蔽和故障恢复当作核心体验，而不只比较任务完成速度。",
+  },
+  {
+    id: "openai-enterprise-ai-gap-2026-12-15",
+    title: "AI use is accelerating. So is the gap between companies.",
+    source: "OpenAI",
+    url: "https://openai.com/index/enterprise-ai-in-2027/",
+    date: "2026-12-16",
+    publishedDate: "2026-12-15",
+    time: "09:14",
+    stars: 4,
+    topic: "企业",
+    brief: "OpenAI 的 Enterprise Signals 报告称，按其产品遥测口径，前 10% 企业与中位企业的人均输出 token 差距已扩大至 8.1 倍。",
+    summary:
+      "OpenAI 于 12 月 15 日发布企业使用分析：其将 top 10% 的 Enterprise 客户定义为 frontier firms，将 45–55 百分位定义为 typical firms，并称两者在 11 月的人均输出 token 差距从 5 月的 4.9 倍升至 8.1 倍。公司还报告，agentic 产品在其观测企业输出 token 中占 76%，并列举 Asana、BNY 等客户案例；新增的 Enterprise Signals 对比功能仅向部分管理员批准访问的客户开放。数据来自 OpenAI 自身产品和特定定义，不能代表整个企业软件市场，也不能把 token 使用量直接视为生产率。",
+    why: "它提示竞争差异越来越来自流程重设计、权限与技能资产，而非是否购买一个聊天入口。团队应用自身的任务成功率、周期、返工和风险事件衡量采用成效，避免把供应商遥测指标当作业务 KPI。",
+  },
+  {
+    id: "google-lyria-4-2026-12-15",
+    title: "Lyria 4",
+    source: "Google DeepMind",
+    url: "https://deepmind.google/models/model-cards/lyria-4/",
+    date: "2026-12-16",
+    publishedDate: "2026-12-15",
+    time: "09:13",
+    stars: 4,
+    topic: "多模态",
+    brief: "Google DeepMind 发布 Lyria 4 模型卡：新音乐生成与编辑系统接受文本和音频输入，覆盖最长约五分钟的曲目编辑。",
+    summary:
+      "Google DeepMind 于 12 月 15 日发布 Lyria 4 的模型卡与产品页。该系统以文本和音频为输入、输出音乐与歌词，可从提示或音频素材生成、延展、局部重生段落、改写歌词并控制音轨；模型卡列出 Flow Music、Gemini App、AI Studio、Gemini API 和 Gemini for business 私享预览等分发渠道。Google 称其在人评中相对 Lyria 3.5 提升整体偏好、音频保真和连贯性，并采用 SynthID 水印；但这些比较来自发布方评估，且复杂节拍、长段过渡与部分语言发音仍是已知限制。",
+    why: "音乐生成开始从一次性出片转为可编辑的制作工作流。内容产品需要验证局部编辑是否真能保留其余素材、权利和声音政策如何执行，以及水印与溯源能否覆盖导出后的分发链。",
+  },
+  {
+    id: "anthropic-russia-recruitment-disruption-2026-12-15",
+    title: "Disrupting the use of Claude in a deceptive recruitment operation for Russia’s war in Ukraine",
+    source: "Anthropic",
+    url: "https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia",
+    date: "2026-12-16",
+    publishedDate: "2026-12-15",
+    time: "09:12",
+    stars: 5,
+    topic: "安全",
+    brief: "Anthropic 披露并联合 OpenAI、Meta 处置一个以虚假海外工作招募外国人加入俄军的网络，称 Claude 曾被用于其后台运营。",
+    summary:
+      "Anthropic 于 12 月 15 日发布威胁情报报告，称其在 9 月发现至少 12 个关联账户，随后与 OpenAI、Meta 分别中止或封禁相关账户和网络。报告称，涉事者用 Claude 构建及维护 CRM、撰写招募脚本、规划旅行路线、制作工资表和开发可收集位置及设备数据的 Android 应用；Anthropic 将其归因于一家莫斯科注册软件公司，且称其查看的记录显示至少 15 人抵达俄罗斯。上述归因、人数和活动细节来自公司调查；它们说明跨平台滥用检测的价值，但不构成独立司法认定。",
+    why: "高危滥用往往由看似正常的零散请求拼接而成，单次内容审核不足以发现全链路风险。做有工具、账户或跨服务能力的产品，应建设账户图谱、异常工作流检测、跨平台信号共享和对受影响者的响应流程。",
+  },
+  {
+    id: "anthropic-embedded-evaluators-policy-2026-12-15",
+    title: "Policy principles for embedding independent evaluators in frontier AI companies",
+    source: "Anthropic",
+    url: "https://www.anthropic.com/news/policy-principles-embedded-evaluators",
+    date: "2026-12-16",
+    publishedDate: "2026-12-15",
+    time: "09:11",
+    stars: 4,
+    topic: "治理",
+    brief: "Anthropic 提出将独立评估者嵌入前沿 AI 公司的七项立法原则，聚焦访问权、独立性、公开报告和政府保障。",
+    summary:
+      "Anthropic 于 12 月 15 日发布政策提案，主张政府通过法律支持独立评估者获得比外部测试更深的模型、系统和内部信息访问，同时要求其资金、任命与结论保持独立，并配套适当的公开报告和政府行动机制。该文是公司对其 Frontier Safety Roadmap 目标的政策建议，不是已通过的法规，也没有建立统一的评估机构、测试标准或强制执行机制。独立性和保密访问之间如何落地，仍取决于后续立法与实施细则。",
+    why: "模型评测正从发布前的外部红队走向持续、可接触内部证据的监督设计。企业采购方可提前要求供应商说明评测者权限、利益冲突、披露范围与发现重大风险后的升级路径。",
+  },
+  {
+    id: "cloudflare-ai-compute-agreement-2026-12-14",
+    title: "Cloudflare Announces $8.6+ Billion Agreement with Leading AI Company",
+    source: "Cloudflare",
+    url: "https://www.cloudflare.com/press/press-releases/2026/cloudflare-announces-86-billion-agreement-with-leading-ai-company/",
+    date: "2026-12-16",
+    publishedDate: "2026-12-14",
+    time: "09:10",
+    stars: 5,
+    topic: "基础设施",
+    brief: "Cloudflare 宣布与一家未具名美国 AI 公司签订逾 86 亿美元、为期七年的 CPU 计算与云服务协议。",
+    summary:
+      "Cloudflare 于 12 月 14 日称，协议包含 79 亿美元 CPU 计算基础设施合同以及逾 7.5 亿美元云服务额度，平均年合同额超过 12 亿美元；公司预计 2027 财年二季度末交付约 45% 的初始容量、年底完成部署。公告没有披露客户名称，也将交付节奏、资本开支和财务影响列为前瞻性表述。它说明 AI 智能体的规模化不仅依赖 GPU 训练，持续运行、网络、安全与通用 CPU 执行同样可能成为大额基础设施需求。",
+    why: "智能体产品的单位成本会越来越受运行时、网络位置和后台执行资源影响。团队应把长任务的 CPU／I-O、隔离、重试和可观测性预算纳入商业模型，不要只按模型 token 或 GPU 价格估算成本。",
+  },
+  {
     id: "openai-gpt-63-astra-2026-12-11",
     title: "Introducing GPT‑6.3 Astra",
     source: "OpenAI",
@@ -1588,7 +1678,7 @@ const STORY_DATES = Array.from(new Set(STORIES.map((story) => story.date)))
   .sort((a, b) => b.localeCompare(a))
   .slice(0, 7);
 const CURRENT_DATE = STORY_DATES[0];
-const CURATED_AT = "09:00";
+const CURATED_AT = "09:15";
 
 function dateParts(date: string) {
   const value = new Date(`${date}T00:00:00+08:00`);
@@ -1788,7 +1878,7 @@ export default function Home() {
                 </p>
                 {activeDate === CURRENT_DATE && (
                   <p className="editor-note">
-                    截至 09:00，严格核验最近 24 小时未发现足够的独立一手重大更新；因此透明扩展为 96 小时回看，仅收录 4 条可追溯、互不重复的官方发布或研究更新，未以传闻、社交平台线索或重复报道补数。厂商基准、自报里程碑与风险评估均已明确标注其证据边界，未写成独立验证、临床结论或行业共识。
+                    截至 09:15，核验最近 48 小时的一手发布，按事件去重后收录 6 条互不重复更新；未以传闻、社交平台线索或重复报道补数。厂商性能、企业遥测、威胁归因与基础设施交付计划均已明确标注其证据边界，未写成独立验证、司法认定或行业共识。
                   </p>
                 )}
               </div>
